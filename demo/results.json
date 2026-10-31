@@ -66,8 +66,8 @@
         "en": "IBM's simulated bank transfers with money laundering: 5.08 million transfers over 17 days, 5,177 of them laundering. Its accounts include banks and companies, so it is for information only. Split 60/20/20 by time."
       },
       "ours": {
-        "ru": "F1 59,3% (5 запусков, как в публикации IBM): выше опубликованных графовых нейросетей (до 56,8%), ниже лучшего метода GFP (63,2%)",
-        "en": "F1 59.3% (five runs, as the IBM paper scores it): above the published graph neural networks (up to 56.8%), below the best method, GFP (63.2%)"
+        "ru": "F1 59,3% (5 запусков, как в публикации IBM): выше опубликованных графовых нейросетей (до 56,8%), ниже лучшего метода GFP (до 64,8%)",
+        "en": "F1 59.3% (five runs, as the IBM paper scores it): above the published graph neural networks (up to 56.8%), below the best method, GFP (up to 64.8%)"
       },
       "quotes": [
         {
@@ -80,7 +80,7 @@
         },
         {
           "file": "validation/README.md",
-          "text": "| GFP + XGBoost, published | 63.2 ± 0.2 |"
+          "text": "| GFP + XGBoost, published | 63.2-64.8 |"
         }
       ]
     }

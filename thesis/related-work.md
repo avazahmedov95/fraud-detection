@@ -29,8 +29,8 @@ say "payments".
 
 ## Links between accounts matter
 
-- **Hemel, Hallaji & Razavi-Far (2026)**, *A Benchmark Dataset for Financial Fraud
-  Transaction and Behavioral Risk Detection in Metaverse Ecosystems*,
+- **Hemel, Hallaji & Razavi-Far (2026)**, *TSAI-MetaFraud: A Benchmark Dataset for
+  Financial Fraud Transaction and Behavioral Risk Detection in Metaverse Ecosystems*,
   arXiv:2607.09528. On financial fraud a table model (XGBoost) scores 0.00; only a
   graph model finds it. The same idea as our mule finding: a view of one transfer
   at a time cannot see a pattern made of several transfers.
@@ -49,10 +49,10 @@ say "payments".
 - **Altman et al. (2023)**, *Realistic Synthetic Financial Transactions for
   Anti-Money Laundering Models*, NeurIPS, arXiv:2306.16424v3. The IBM AML datasets
   and how to score them: 60/20/20 by time, F1 on laundering. In its Table 2, on
-  HI-Small, graph neural networks reach F1 28.7-56.8, and GFP with boosted trees
-  62.9-63.2 (Blanuša et al. 2024, arXiv:2402.08593: circles, chains and fan shapes
-  around each transfer, over the whole graph). We compare with this table
-  (`results.md`).
+  HI-Small, graph neural networks reach F1 28.7-56.8. Blanuša et al. (2024,
+  arXiv:2402.08593, Table 4) add boosted trees: 19.8-21.3 on the file's own columns,
+  60.5-64.8 with GFP (circles, chains and fan shapes around each transfer, over the
+  whole graph). We compare with these tables (`results.md`).
 - **Tritscher et al. (2022)**, *Open ERP System Data For Occupational Fraud
   Detection*, arXiv:2206.04460. They also generate fraud data because real data is
   not available. They ask that a generator publish its code and parameters, which
@@ -70,10 +70,14 @@ say "payments".
 
   Only 3 of its 247 incidents were phishing, but it records attacks on state
   websites, not fraud against customers.
-- **Central Bank of Uzbekistan, *Review of international migration and currency
-  operations of individuals*** (March 2026). $18.9 billion received from abroad in
-  2025; $8.6 billion of it (46%) as P2P transfers to cards, 1.4 times more than a
-  year before.
+- **Central Bank of Uzbekistan, *Review of International Migration and Individuals'
+  Foreign Exchange Operations*** (March 2026;
+  https://cbu.uz/en/press_center/releases/3611322/). $18.9 billion received from
+  abroad in 2025; $8.6 billion of it (46%) as P2P transfers to cards, 1.4 times more
+  than a year before.
+- **Central Bank card figures as of 1 April 2026**
+  (https://cbu.uz/en/statistics/paysistem/3744584/). The generator chooses banks by
+  their cards in circulation.
 - **Central Bank requirements for P2P transfers, from 16 November 2026** (the
   fraud-prevention regulation, reg. 3759, in its edition from that date;
   https://lex.uz/ru/docs/8011963):
@@ -89,10 +93,11 @@ say "payments".
 - **The same regulation, reg. 3759** (21 January 2026, in force from 22 April 2026).
   The bank app must block use during calls. The source of our reporting threshold in
   BRV.
-- **kun.uz, 13 May 2026.** From April 2026 the Tax Committee watches people's P2P
-  activity. Our structuring rule would also catch undeclared trading income. This
-  system is meant to protect account holders; tax checks would confuse any test on
-  real Uzbek data.
+- **kun.uz, 13 May 2026**
+  (https://kun.uz/ru/news/2026/05/13/v-uzbekistane-nachali-p2p-monitoring-poka-mnogo-neyasnostey).
+  From April 2026 the Tax Committee watches people's P2P activity. Our structuring
+  rule would also catch undeclared trading income. This system is meant to protect
+  account holders; tax checks would confuse any test on real Uzbek data.
 
 ## Model families
 
@@ -101,7 +106,8 @@ say "payments".
   look, on the transfers just under the cut-off (`results.md`).
 - **arXiv:2407.00956**, *A Closer Look at Deep Learning Methods on Tabular
   Datasets*. Tree models stay very strong on tables. This agrees with our
-  comparison: the tree models were ahead of SVM and logistic regression.
+  comparison: the tree models were ahead of SVM and logistic regression
+  (`results.md`).
 - **arXiv:2410.17758**, *A Neural Network Alternative to Tree-based Models*. Built
   for gene data with thousands of columns; our data has 28. Read, not tried.
 - **ACM Computing Surveys (2026)**, *A Survey on Tabular Data: From Tree-based

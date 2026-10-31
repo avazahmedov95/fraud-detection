@@ -38,6 +38,45 @@ The four day-level features (money into the payee, payers new to it, the sender'
 first-time payees and the money sent to them) were added on 13 October. On 20
 earlier datasets they raised the model's F1 on every one, by 2.6 points [2.0, 3.2].
 
+## Other models
+
+Eight kinds of model on the same rows of the main dataset, 31 October: the 28
+features, 320,000 rows to learn, 80,000 for the cut-off, 100,000 to test, each
+model's cut-off where its F1 is highest. Time is a batch in Python on the laptop,
+not the live job.
+
+| model | PR-AUC | recall | precision | F1 | ms for 1,000 transfers |
+|---|---|---|---|---|---|
+| LightGBM, five models (served) | 0.733 | 69.9% | 75.0% | 72.4% | 18.1 |
+| XGBoost | 0.736 | 72.7% | 69.9% | 71.3% | 0.8 |
+| sklearn boosting | 0.710 | 71.6% | 68.5% | 70.0% | 9.1 |
+| random forest | 0.710 | 67.0% | 69.0% | 68.0% | 3.6 |
+| logistic regression | 0.516 | 48.9% | 66.7% | 56.4% | 0.5 |
+| RBF SVM, 40,569 rows to learn | 0.531 | 63.6% | 48.9% | 55.3% | 118.1 |
+| linear SVM | 0.400 | 35.8% | 64.3% | 46.0% | 0.6 |
+
+The tree models are close and far ahead of the rest, and LightGBM and XGBoost are
+level, so the model stays. sklearn boosting has the served model's settings; without
+the L2 penalty it falls to PR-AUC 0.42.
+
+TabPFN learns from at most 5,000 rows on a CPU and would need about 9 hours to score
+these rows, so it is compared on a small sample: 5,000 rows to learn, 3,176 to test,
+with all the fraud (5.5% fraud, so compare the models with each other only):
+
+| model | PR-AUC | recall | precision | ms for 1,000 transfers |
+|---|---|---|---|---|
+| TabPFN | 0.986 | 95.5% | 91.3% | 98,881 |
+| LightGBM, five models (served) | 0.949 | 93.8% | 82.5% | 29.0 |
+| sklearn boosting | 0.949 | 92.0% | 87.1% | 12.6 |
+| random forest | 0.943 | 93.8% | 78.2% | 26.5 |
+| XGBoost | 0.940 | 91.5% | 85.6% | 1.3 |
+| RBF SVM | 0.933 | 90.3% | 74.0% | 52.5 |
+| logistic regression | 0.889 | 92.0% | 64.5% | under 0.1 |
+| linear SVM | 0.874 | 88.1% | 71.8% | under 0.1 |
+
+TabPFN has the strongest score and is far too slow for every transfer, which is why
+it is the second look and not the main model.
+
 ## What each data source adds
 
 Five fresh datasets (seeds 301-305), 16 October. The system's recipe each time, with
@@ -161,9 +200,10 @@ middle 20%:
 
 | model | F1 on HI-Small |
 |---|---|
+| boosted trees on the file's own columns, published | 19.8, 21.3 |
 | graph neural networks, published (GIN, GIN + EU, PNA) | 28.7, 47.7, 56.8 |
 | this project | 59.3 ± 1.0 |
-| GFP with boosted trees, published | 62.9-63.2 |
+| GFP with boosted trees, published | 60.5-64.8 |
 
 ## Speed
 
@@ -209,11 +249,14 @@ load.
   reads. It saves all its state every 2 seconds; for a bank's millions of customers
   it would have to save only what changed.
 - Everything runs on one laptop, so speed depends on power and on other programs.
+- ClickHouse stopped for 30 seconds in a live test, 16 October: all 7,513 decisions
+  were stored, all 57 holds have a case, and the audit chain stayed whole.
 
 ## The data behind these figures
 
 - `raw/fresh_seeds.json`: the 20 fresh datasets, each run.
 - `raw/day_features_seeds.json`: the 24 and the 28 features on 20 earlier datasets.
+- `raw/models_compare.json`: the eight models, on all the rows and on the small sample.
 - `raw/retrain_fresh.json`: retraining when fraud changes, each run.
 - `raw/ibm_memory.json`: the memory on IBM AML, each run.
 - `raw/ibm_as_published.json`: IBM AML scored as its paper does, each run.

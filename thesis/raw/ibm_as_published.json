@@ -17,5 +17,14 @@
   "PNA": [56.77, 2.41],
   "GFP + LightGBM": [62.86, 0.25],
   "GFP + XGBoost": [63.23, 0.17]
+ },
+ "published_gfp_paper": {
+  "_about": "Blanuša et al. (arXiv:2402.08593), Table 4, HI-Small, mean and spread.",
+  "LightGBM, the file's own columns": [21.30, 0.30],
+  "XGBoost, the file's own columns": [19.75, 0.89],
+  "GFP + LightGBM, batch 128": [62.86, 0.25],
+  "GFP + LightGBM, batch 2048": [60.52, 0.59],
+  "GFP + XGBoost, batch 128": [63.23, 0.17],
+  "GFP + XGBoost, batch 2048": [64.77, 0.47]
  }
 }

@@ -45,16 +45,19 @@ information only.
 
 Scored as Altman et al. (NeurIPS 2023, arXiv:2306.16424v3, Table 2) score it: the
 whole file, 60/20/20 by time, F1 on laundering, five runs; our cut-off is chosen on
-the middle 20% (`thesis/raw/ibm_as_published.json`).
+the middle 20% (`thesis/raw/ibm_as_published.json`). The published rows are from
+that table and from Blanuša et al. (arXiv:2402.08593, Table 4).
 
 | model | F1 on HI-Small |
 |---|---|
+| XGBoost on the file's own columns, published | 19.8 ± 0.9 |
+| LightGBM on the file's own columns, published | 21.3 ± 0.3 |
 | GIN, published | 28.7 ± 1.1 |
 | GIN + EU, published | 47.7 ± 7.9 |
 | PNA, published | 56.8 ± 2.4 |
 | this project | 59.3 ± 1.0 |
-| GFP + LightGBM, published | 62.9 ± 0.3 |
-| GFP + XGBoost, published | 63.2 ± 0.2 |
+| GFP + LightGBM, published | 60.5-62.9 |
+| GFP + XGBoost, published | 63.2-64.8 |
 
 ## At a 2% alert budget
 
