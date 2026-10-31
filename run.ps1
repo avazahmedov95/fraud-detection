@@ -86,7 +86,7 @@ function Wait-Ready {
 function Get-ActiveJobs {
     # Call it as @(Get-ActiveJobs): PowerShell unrolls a single job, whose .Count
     # is then empty.
-    $jobs = (Invoke-RestMethod -Uri "http://localhost:8081/jobs/overview" -TimeoutSec 5).jobs
+    $jobs = (Invoke-RestMethod -Uri "http://127.0.0.1:8081/jobs/overview" -TimeoutSec 5).jobs
     return @($jobs | Where-Object { $_.state -notin @("FAILED", "CANCELED", "FINISHED") })
 }
 
@@ -127,7 +127,7 @@ function Restart-TaskManager {
     $deadline = (Get-Date).AddSeconds(60)
     while ($null -eq $oldIds -and (Get-Date) -lt $deadline) {
         try {
-            $oldIds = @((Invoke-RestMethod -Uri "http://localhost:8081/taskmanagers" -TimeoutSec 10).taskmanagers |
+            $oldIds = @((Invoke-RestMethod -Uri "http://127.0.0.1:8081/taskmanagers" -TimeoutSec 10).taskmanagers |
                 ForEach-Object { $_.id })
         } catch { Start-Sleep -Seconds 3 }
     }
@@ -136,7 +136,7 @@ function Restart-TaskManager {
     $deadline = (Get-Date).AddSeconds(120)
     while ((Get-Date) -lt $deadline) {
         try {
-            $fresh = @((Invoke-RestMethod -Uri "http://localhost:8081/taskmanagers" -TimeoutSec 10).taskmanagers |
+            $fresh = @((Invoke-RestMethod -Uri "http://127.0.0.1:8081/taskmanagers" -TimeoutSec 10).taskmanagers |
                 Where-Object { ($oldIds -notcontains $_.id) -and $_.freeSlots -ge 1 })
             if ($fresh.Count -ge 1) { return }
         } catch {}
@@ -154,7 +154,7 @@ function Invoke-SubmitJob {
     if ($active.Count -gt 0) {
         # A second job would read every partition and score every event twice.
         Write-Host "A JOB IS ALREADY ACTIVE ($($active[0].jid)) - cancel it first:" -ForegroundColor Red
-        Write-Host '    Invoke-RestMethod -Method Patch "http://localhost:8081/jobs/<jid>?mode=cancel"'
+        Write-Host '    Invoke-RestMethod -Method Patch "http://127.0.0.1:8081/jobs/<jid>?mode=cancel"'
         exit 1
     }
     Restart-TaskManager
@@ -315,7 +315,7 @@ switch ($Target.ToLower()) {
             # The job loads the model when it starts: cancel it (its last checkpoint is
             # kept), and resume-job brings it back with the new one.
             foreach ($job in @(Get-ActiveJobs)) {
-                Invoke-RestMethod -Method Patch -Uri "http://localhost:8081/jobs/$($job.jid)?mode=cancel" | Out-Null
+                Invoke-RestMethod -Method Patch -Uri "http://127.0.0.1:8081/jobs/$($job.jid)?mode=cancel" | Out-Null
             }
             $deadline = (Get-Date).AddSeconds(60)
             while (@(Get-ActiveJobs).Count -gt 0 -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 1 }
@@ -376,7 +376,7 @@ switch ($Target.ToLower()) {
         Write-Host ""
         Write-Host "== Flink jobs ==" -ForegroundColor Cyan
         try {
-            $jobs = (Invoke-RestMethod -Uri "http://localhost:8081/jobs/overview" -TimeoutSec 5).jobs
+            $jobs = (Invoke-RestMethod -Uri "http://127.0.0.1:8081/jobs/overview" -TimeoutSec 5).jobs
             if ($jobs.Count -eq 0) { Write-Host "  no jobs submitted" -ForegroundColor Yellow }
             foreach ($j in $jobs) {
                 $colour = if ($j.state -eq "RUNNING") { "Green" } else { "Red" }
@@ -418,7 +418,7 @@ switch ($Target.ToLower()) {
         Invoke-Step "replaying transactions into Kafka" { & $PSCommandPath produce }
         Invoke-Step "submitting the Flink job" { & $PSCommandPath submit-job }
         Write-Host ""
-        Write-Host "Stack is running. Flink UI: http://localhost:8081, demo: http://localhost:8090" -ForegroundColor Green
+        Write-Host "Stack is running. Flink UI: http://127.0.0.1:8081, demo: http://localhost:8090" -ForegroundColor Green
     }
 
     default {

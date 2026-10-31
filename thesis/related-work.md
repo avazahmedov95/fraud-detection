@@ -99,6 +99,29 @@ say "payments".
   rule would also catch undeclared trading income. This system is meant to protect
   account holders; tax checks would confuse any test on real Uzbek data.
 
+- **Usarov & Zaxidov (2026)**, *FinTech to'lov platformalarida firibgarlikni aniqlash va
+  tranzaksiya xavfsizligi*, Moliya va Bank ishi Jurnali, special issue, 189-194. A
+  review in Uzbek: machine learning beats rules. It gives no measured result of its
+  own.
+- **Juraeva (2025)**, *Prospects for the Introduction of Artificial Intelligence
+  Technologies in the Banking System of Uzbekistan*, Journal of International Finance
+  and Accounting, 2025(2). Names fraud detection as one use of AI in banks; no
+  measured result for Uzbek banks.
+
+## Patents
+
+Close to this work, found on Google Patents on 31 October 2026. Summaries only; the
+full claims were not read.
+
+- **Zoldi & Mayer, US 11,037,229 (Fair Isaac).** Scores UK Faster Payments with
+  profiles of the payer and the payee; payments settle in under 15 seconds.
+- **Novick & Turgeman, US 11,580,553 (BioCatch).** Finds mule accounts by how the user
+  behaves inside the account, so the mule must be the bank's own client.
+- **Burke et al., US 12,505,445 (Early Warning Services).** Scores a payment before the
+  money moves and warns the user, who can cancel or confirm.
+- **Hendry et al., US 11,315,119 (USAA).** Sends transaction events through a stream,
+  adds data to them and checks them for fraud as they arrive.
+
 ## Model families
 
 - **TabPFN** (Prior Labs, checkpoint 3.5). A ready-trained model for tables. It

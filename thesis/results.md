@@ -18,6 +18,21 @@ The second look holds 21 more transfers, 14 of them fraud. Lowering the cut-off 
 the same 21 alerts would catch 7. By type, the model catches structuring 86%,
 account takeover 86%, mules 60% and APP 56%.
 
+## Money held
+
+The same six days in money, 31 October, from the generated amounts: 33.4 billion UZS
+in all, 499.4 million of it in the 176 frauds.
+
+| | alerts | frauds held | fraud money held, million UZS | share of fraud money | honest transfers held |
+|---|---|---|---|---|---|
+| model | 164 | 123 | 387.0 | 77.5% | 41 |
+| model + second look | 185 | 137 | 423.4 | 84.8% | 48 |
+
+The share of the money is higher than the share of the frauds, because the system
+holds the large frauds more often. By type, with the second look: account takeover
+96.5%, structuring 93.3%, mules 83.0%, APP 59.0%. Alerts pay for themselves unless a
+case costs an analyst more than 2.3 million UZS (423.4 million over 185 alerts).
+
 ## Quality on 20 fresh datasets
 
 One test of 176 frauds moves by a case or two either way, so on 15 October we
@@ -257,6 +272,7 @@ load.
 - `raw/fresh_seeds.json`: the 20 fresh datasets, each run.
 - `raw/day_features_seeds.json`: the 24 and the 28 features on 20 earlier datasets.
 - `raw/models_compare.json`: the eight models, on all the rows and on the small sample.
+- `raw/money_held.json`: the money held on the main dataset's last six days.
 - `raw/retrain_fresh.json`: retraining when fraud changes, each run.
 - `raw/ibm_memory.json`: the memory on IBM AML, each run.
 - `raw/ibm_as_published.json`: IBM AML scored as its paper does, each run.
