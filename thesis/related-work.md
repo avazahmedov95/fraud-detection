@@ -83,8 +83,9 @@ say "payments".
   https://lex.uz/ru/docs/8011963):
   - no transfers through websites;
   - a new device switches the linked cards off;
-  - each bank sets its own limit for transfers without extra confirmation, and pays
-    for fraud within it;
+  - each bank sets its own limit for transfers without extra confirmation, and is
+    responsible for fraud on such transfers (UZA's report of the change; the text of
+    that edition was not read);
   - payee names are masked.
 - **Anti-money-laundering rules for banks** (reg. 2886 of 23 May 2017, changed by
   No. 343-В-12 of 3 March 2023; https://lex.uz/acts/3212192). Item 49 counts
