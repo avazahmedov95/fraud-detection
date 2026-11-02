@@ -123,6 +123,14 @@ full claims were not read.
 - **Hendry et al., US 11,315,119 (USAA).** Sends transaction events through a stream,
   adds data to them and checks them for fraud as they arrive.
 
+A wider search on 2 November 2026 (Google Patents, nine queries, class G06Q 20/4016,
+priority from 2016; about 1,150 hits, 18 read by abstract) added 14 more, among them:
+BioCatch WO 2026/105115 (one score from the sending and the receiving bank, the idea
+of a national payee check), Actimize US 2025/0315834 (mules by link prediction), Bank of
+America US 2022/0358505 (a list of known malicious accounts, abandoned) and Sberbank
+RU 2699577 / EA 038265 (a graph search for fraudulent transactions). Uzbekistan's own
+patent database could not be reached online.
+
 ## Model families
 
 - **TabPFN** (Prior Labs, checkpoint 3.5). A ready-trained model for tables. It
