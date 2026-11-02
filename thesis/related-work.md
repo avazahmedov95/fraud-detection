@@ -130,9 +130,10 @@ of a national payee check), Actimize US 2025/0315834 (mules by link prediction),
 America US 2022/0358505 (a list of known malicious accounts, abandoned) and Sberbank
 RU 2699577 / EA 038265 (a graph search for fraudulent transactions). Uzbekistan's own
 patent database (im.adliya.uz) opens only after a OneID login. Searched there on 2 November
-2026: one invention application on protecting card payments from theft (20240644, filed
-2024, G06Q 20/34 and 20/40, waiting for examination) and three registered programs on
-transaction fraud (2025-2026), titles only.
+2026 with "firibgar" and "мошенн": one invention application on protecting card
+payments from theft (20240644, filed 2024, G06Q 20/34 and 20/40, waiting for
+examination), no utility models, and three registered programs on transaction fraud
+(2025-2026); titles only, the descriptions did not open.
 
 ## Model families
 
