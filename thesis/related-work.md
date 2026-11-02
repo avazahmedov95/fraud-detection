@@ -129,7 +129,8 @@ BioCatch WO 2026/105115 (one score from the sending and the receiving bank, the 
 of a national payee check), Actimize US 2025/0315834 (mules by link prediction), Bank of
 America US 2022/0358505 (a list of known malicious accounts, abandoned) and Sberbank
 RU 2699577 / EA 038265 (a graph search for fraudulent transactions). Uzbekistan's own
-patent database could not be reached online.
+patent database (im.adliya.uz) opens only after a OneID login; its public bulletins list
+only application numbers.
 
 ## Model families
 
