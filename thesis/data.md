@@ -49,7 +49,7 @@ people also receive money on a card at a second bank.
   sends the money on in one or two transfers. Half of the mules are ordinary
   people recruited for it.
 - **Structuring:** 3 to 8 transfers, 10 to 90 minutes apart, each between 70% and
-  99% of the 10,000,000 UZS reporting threshold.
+  99% of a 10,000,000 UZS threshold, a round figure we chose.
 
 A tenth of fraud is never reported: the behaviour is in the data, but the label
 says "normal", as happens in a real bank.

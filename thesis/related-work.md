@@ -92,8 +92,8 @@ say "payments".
   suspicious card transfers over up to 30 days (`threats.md`). This led to our
   day-and-week counterparty features.
 - **The same regulation, reg. 3759** (21 January 2026, in force from 22 April 2026).
-  The bank app must block use during calls. The source of our reporting threshold in
-  BRV.
+  The bank app must block use during calls. It sets no sums: our 10,000,000 UZS
+  structuring threshold is a round figure we chose.
 - **kun.uz, 13 May 2026**
   (https://kun.uz/ru/news/2026/05/13/v-uzbekistane-nachali-p2p-monitoring-poka-mnogo-neyasnostey).
   From April 2026 the Tax Committee watches people's P2P activity. Our structuring
@@ -155,7 +155,7 @@ examination), no utility models, and three registered programs on transaction fr
 |---|---|
 | PaySim | rule limits now follow the data that is available |
 | AML rules, reg. 2886, item 49 | counting a card's counterparties over a day and a week |
-| fraud-prevention regulation, reg. 3759 | the reporting threshold |
+| fraud-prevention regulation, reg. 3759 | we expect the call signal to disappear (`threats.md`) |
 | Cybersecurity Centre report | we measured the cost of encryption and mutual TLS |
 | Tritscher et al. | the generator's rules and code are published |
 | TabPFN | the second look |
