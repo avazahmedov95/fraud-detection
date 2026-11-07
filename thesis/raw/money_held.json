@@ -1,5 +1,5 @@
 {
- "_about": "31 October 2026: the money of the frauds the system holds on the main dataset's last six days, read from the served model (ml/models/model.txt), its cut-off and the second look's saved band, cut-off and context (second_look.json, second_look.npz). The row counts match results.md: 164 alerts with 123 frauds, 185 with 137. Amounts in UZS, from the generated data.",
+ "_about": "31 October 2026: the money of the frauds the system holds on the main dataset's last six days, read from the served model (ml/models/model.txt), its cut-off and the second look's saved band, cut-off and context (second_look.json, second_look.npz). The row counts match results.md: 164 alerts with 123 frauds, 185 with 137. Amounts in UZS, from the generated data. 7 November 2026: the model's holds by type, and the rules alone (the job with no model: fusion.decide with cep_only, cut-off 0.40, the CSV replayed through ml/dataset.build_matrix). The victims' money is APP, ATO and MULE; structuring is the client's own money.",
  "transfers": 100000,
  "all_money_uzs": 33421500341,
  "fraud_rows": 176,
@@ -12,6 +12,22 @@
   "MULE": {"rows": 35, "money_uzs": 45536924, "held_uzs": 37796924},
   "STRUCTURING": {"rows": 29, "money_uzs": 229926735, "held_uzs": 214426735}
  },
+ "by_type_model": {
+  "APP": {"held": 35, "held_uzs": 57956909},
+  "ATO": {"held": 42, "held_uzs": 95146293},
+  "MULE": {"held": 21, "held_uzs": 35956924},
+  "STRUCTURING": {"held": 25, "held_uzs": 197926735}
+ },
+ "rules_alone": {"alerts": 2379, "fraud_held": 25, "honest_held": 2354, "by_type": {
+  "APP": {"held": 7, "held_uzs": 25735936},
+  "ATO": {"held": 11, "held_uzs": 30038912},
+  "MULE": {"held": 1, "held_uzs": 2000000},
+  "STRUCTURING": {"held": 6, "held_uzs": 49300000}
+ }},
+ "victims_money_uzs": 269516020,
+ "victims_money_held_uzs": {"rules_alone": 57774848, "model": 189060126, "model_and_second_look": 208980126},
+ "analyst_wage": {"uzs_a_month": 16597867.4, "year": 2025, "hours_a_month": 176,
+  "source": "Statistics Agency, average monthly nominal accrued wages by type of economic activity, financial and insurance activities, https://siat.stat.uz/data/464/?lang=en"},
  "median_fraud_uzs": 1500000.0,
  "median_honest_uzs": 145657.5
 }

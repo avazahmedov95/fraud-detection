@@ -20,18 +20,25 @@ account takeover 86%, mules 60% and APP 56%.
 
 ## Money held
 
-The same six days in money, 31 October, from the generated amounts: 33.4 billion UZS
-in all, 499.4 million of it in the 176 frauds.
+The same six days in money, from the generated amounts: 33.4 billion UZS in all,
+499.4 million of it in the 176 frauds. Only the victims' money counts: APP, account
+takeover and mules, 147 frauds with 269.5 million UZS. Structuring (229.9 million in
+29 transfers) is the client's own money split under the threshold, so holding it
+saves no one's money; the system holds 93.3% of it. The rules alone are the job with
+no model (31 October and 7 November).
 
-| | alerts | frauds held | fraud money held, million UZS | share of fraud money | honest transfers held |
-|---|---|---|---|---|---|
-| model | 164 | 123 | 387.0 | 77.5% | 41 |
-| model + second look | 185 | 137 | 423.4 | 84.8% | 48 |
+| | alerts | victims' money held, million UZS | share of victims' money | honest transfers held |
+|---|---|---|---|---|
+| rules alone | 2,379 | 57.8 | 21.4% | 2,354 |
+| model | 164 | 189.1 | 70.1% | 41 |
+| model + second look | 185 | 209.0 | 77.5% | 48 |
 
-The share of the money is higher than the share of the frauds, because the system
-holds the large frauds more often. By type, with the second look: account takeover
-96.5%, structuring 93.3%, mules 83.0%, APP 59.0%. Alerts pay for themselves unless a
-case costs an analyst more than 2.3 million UZS (423.4 million over 185 alerts).
+By type, with the second look: account takeover 96.5%, mules 83.0%, APP 59.0%. Only
+25 of the rules' 2,379 alerts are fraud. An analyst's hour costs about 94,000 UZS
+(16.6 million UZS a month in finance and insurance in 2025, Statistics Agency,
+siat.stat.uz/data/464; 176 hours). One alert of the system holds 1.13 million UZS of
+the victims' money, so the alerts pay for themselves unless a case takes more than
+12 hours; one alert of the rules alone holds about 24,000 UZS, about 15 minutes.
 
 ## Quality on 20 fresh datasets
 
