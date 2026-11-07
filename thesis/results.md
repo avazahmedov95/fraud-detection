@@ -81,8 +81,9 @@ The tree models are close and far ahead of the rest, and LightGBM and XGBoost ar
 level, so the model stays. sklearn boosting has the served model's settings; without
 the L2 penalty it falls to PR-AUC 0.42.
 
-TabPFN learns from at most 5,000 rows on a CPU and would need about 9 hours to score
-these rows, so it is compared on a small sample: 5,000 rows to learn, 3,176 to test,
+TabPFN learns from at most 5,000 rows on a CPU and would need about 5 hours to score
+these rows at the speed in the table below (a first probe of 1,000 rows, start-up
+included, said 9), so it is compared on a small sample: 5,000 rows to learn, 3,176 to test,
 with all the fraud (5.5% fraud, so compare the models with each other only):
 
 | model | PR-AUC | recall | precision | ms for 1,000 transfers |
