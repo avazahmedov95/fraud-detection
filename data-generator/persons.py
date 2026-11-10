@@ -2,13 +2,15 @@
 plus region, device, household and a per-person decision-time baseline."""
 
 from dataclasses import dataclass
+from math import erf, sqrt
 import numpy as np
 
 from config import (CARD_LENGTH, CARD_NETWORKS, BANKS_SOURCE, REGIONS,
                     REGION_WEIGHTS, BANKS, BANK_WEIGHTS,
                     MALE_FIRST, FEMALE_FIRST, SURNAME_STEMS,
                     DECISION_TIME_MEDIAN_SEC, DECISION_TIME_CLIENT_SPREAD,
-                    SECOND_DEVICE_SHARE, SECOND_CARD_SHARE)
+                    SECOND_DEVICE_SHARE, SECOND_CARD_SHARE,
+                    CBU_2025_BANDS, CBU_AMOUNT_FLOOR)
 
 BANK_BY_BIN = {b["bin"]: b for b in BANKS}
 
@@ -142,6 +144,14 @@ def relatives_of(person, by_household):
             if q.pinfl != person.pinfl]
 
 
+def _cbu_usual(z):
+    """The usual amount at rank z of the normal draw, read off CBU_2025_BANDS,
+    log-uniform inside each band."""
+    shares = np.cumsum([0.0] + [s for _, s in CBU_2025_BANDS])
+    edges = np.log([CBU_AMOUNT_FLOOR] + [b for b, _ in CBU_2025_BANDS])
+    return float(np.exp(np.interp(0.5 * (1 + erf(z / sqrt(2))), shares, edges)))
+
+
 def build_population(config, rng):
     """Return (persons, by_pinfl); household clusters share a region and are relatives."""
     persons, by_pinfl = [], {}
@@ -159,9 +169,13 @@ def build_population(config, rng):
                 age = int(rng.integers(1, 30))
             else:
                 age = int(rng.integers(30, 3650))
+            # ~130k UZS median. The same draw gives the CBU-sized amount at the same
+            # rank, so with cbu_amounts only the amounts change.
+            x = rng.normal(11.8, 0.6)
             person = _make_person(
                 rng, region=region, age=age, household_id=hh_id,
-                typical_amount=float(np.exp(rng.normal(11.8, 0.6))),  # ~130k UZS median
+                typical_amount=(_cbu_usual((x - 11.8) / 0.6) if config.cbu_amounts
+                                else float(np.exp(x))),
                 active_start=int(rng.integers(6, 11)),
                 active_end=int(rng.integers(18, 24)))
             persons.append(person)

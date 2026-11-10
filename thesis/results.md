@@ -124,6 +124,31 @@ sending bank rarely knows who is family. The region still serves one rule:
 IMPOSSIBLE_TRAVEL held 7 of 38,966 legitimate moves between regions, and 5 of the 7
 came beside a takeover the label calls normal (a tenth of fraud is never reported).
 
+## Amounts as large as real ones
+
+Our people's usual amount, about 133,000 UZS in the middle, is our figure. Real P2P
+transfers are larger: in 2025, 46.1% of them were under 1 million UZS (Central Bank
+of Uzbekistan, Telegram, 20 February 2026, t.me/centralbankuzbekistan/12821), against
+95.7% of our normal transfers. `generator.py --cbu-amounts` draws each person's usual
+amount from the Central Bank's eight bands with the same random draws, so the people,
+transfers and fraud stay the same and only the normal amounts change. Their middle
+moves from about 146,000 to 1.6 million UZS, and each band is within 2 points of the
+Central Bank's. The fraud amounts are not changed. The system's recipe on both, 10
+November:
+
+| | F1, our amounts | F1, real-sized | PR-AUC, our amounts | PR-AUC, real-sized |
+|---|---|---|---|---|
+| main dataset | 72.4% | 67.8% | 0.733 | 0.669 |
+| seeds 301-305, average | 71.7% | 67.4% | 0.748 | 0.687 |
+
+F1 fell on all five datasets, by 4.3 points on average [-8.8, +0.1]; PR-AUC fell by
+0.061 [-0.092, -0.030]. Structuring suffers most (84.3% caught, then 64.5%), because
+many honest transfers now also sit just under 10 million. APP falls from 52.9% to
+48.1%, account takeover from 86.9% to 83.8%, mules from 56.8% to 54.2%. The rules
+alone catch 97 of the 948 frauds instead of 162. So our amounts make the figures a few
+points better than real-sized ones would; the payee's side (16 points) matters far
+more.
+
 ## A test transfer first
 
 An APP fraudster can have the victim send 10,000 UZS to the payee first; the payee
@@ -287,5 +312,7 @@ load.
 - `raw/speed_repeats.json`: every speed repeat and the four versions of the job.
 - `raw/sources_and_test_transfer.json`: each data source left out, and the test
   transfer, on each dataset.
+- `raw/amounts_cbu.json`: our amounts and the Central Bank-sized ones, on each
+  dataset.
 - The month test was deleted from ClickHouse and Redis after it was read; its
   figures are kept only here.

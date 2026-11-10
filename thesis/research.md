@@ -93,6 +93,9 @@ neutral. The whole system runs on Apache Flink.
 
 - The data is generated. Every figure is a design target, not a result from a real
   bank.
+- Our normal amounts are about ten times smaller than real ones (Central Bank, 2025
+  figures). With real-sized amounts F1 on the main dataset falls from 72.4% to 67.8%
+  (`results.md`).
 - Everything runs on one laptop, so the speed figures depend on power and load.
 - About a tenth of fraud is never reported, as in a real bank.
 - The generated data has no weekly or monthly rhythm, so the hour of day is a weak

@@ -20,6 +20,7 @@ fraud's shapes, and a tenth of fraud never reported.
 
 ```bash
 python generator.py --out ./out          # the dataset of record (seed 42)
+python generator.py --cbu-amounts --out ./out_cbu   # the same, normal amounts as large as the Central Bank's 2025 figures
 python kafka_producer.py --file out/transactions.csv --realtime --speed 200 \
     --bootstrap 127.0.0.1:29092 --topic transactions.raw
 ```

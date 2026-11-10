@@ -26,7 +26,8 @@ people also receive money on a card at a second bank.
 - Each person has 3 to 8 regular payees, about a third of them relatives; 5% of
   transfers go to someone new.
 - Amounts centre on each person's own usual amount (about 133,000 UZS in the
-  middle), and 90% are round sums, as people really send.
+  middle, our figure), and 90% are round sums, as people really send. Real
+  transfers are larger; `results.md` measures what that changes.
 - A few people send very often, most send rarely.
 - 18% of people travel between regions at road speed, so a transfer from another
   region is not by itself suspicious.

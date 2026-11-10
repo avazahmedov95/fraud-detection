@@ -95,6 +95,7 @@ def generate_normal(config, persons, by_pinfl, n_normal, rng, start_dt, trips):
                 phone_changed[p.pinfl] = start_dt + timedelta(
                     seconds=float(rng.random() * span_seconds))
     n_regular = n_normal - len(events)
+    top = C.CBU_2025_BANDS[-1][0] if config.cbu_amounts else AMOUNT_MAX
 
     # Heavy-tailed activity: a few very active senders.
     activity = P._normalise(rng.random(len(persons)) ** 3)
@@ -124,7 +125,7 @@ def generate_normal(config, persons, by_pinfl, n_normal, rng, start_dt, trips):
 
         amount = float(np.clip(
             np.exp(rng.normal(np.log(max(sender.typical_amount, 1000)), 0.5)),
-            AMOUNT_MIN, AMOUNT_MAX))
+            AMOUNT_MIN, top))
         if hard_neg and rng.random() < 0.5:          # a large legitimate one-off
             amount = float(np.clip(np.exp(rng.normal(15.0, 0.5)), AMOUNT_MIN, AMOUNT_MAX))
         amount = maybe_round(amount, config, rng)
@@ -214,6 +215,8 @@ def parse_args():
     ap.add_argument("--fraud-rate", type=float)
     ap.add_argument("--days", type=int)
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--cbu-amounts", action="store_true",
+                    help="usual amounts sized like the Central Bank's 2025 P2P bands")
     ap.add_argument("--out", type=str, default="./out")
     return ap.parse_args()
 
@@ -224,7 +227,7 @@ def main():
                                ("n_transactions", args.transactions),
                                ("fraud_rate", args.fraud_rate), ("days", args.days),
                                ("seed", args.seed)) if v is not None}
-    config = GeneratorConfig(**given)
+    config = GeneratorConfig(**given, cbu_amounts=args.cbu_amounts)
 
     df, persons_df = build_dataset(config)
 

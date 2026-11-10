@@ -39,6 +39,14 @@ CARD_LENGTH = 16  # 16-digit PAN with a valid Luhn check digit
 AMOUNT_MIN = 1_000
 AMOUNT_MAX = 50_000_000
 
+# P2P transfers in 2025 by size, as shares of their number (Central Bank of Uzbekistan,
+# Telegram, 20 February 2026): (upper bound, share). The 10,000 floor and the 1 billion
+# top are ours. With cbu_amounts, each person's usual amount is drawn from these bands.
+CBU_2025_BANDS = ((1_000_000, 0.461), (5_000_000, 0.168), (10_000_000, 0.086),
+                  (50_000_000, 0.183), (100_000_000, 0.054), (200_000_000, 0.032),
+                  (500_000_000, 0.014), (1_000_000_000, 0.002))
+CBU_AMOUNT_FLOOR = 10_000
+
 # --- Transfer thresholds (UZS) ----------------------------------------------
 # A chosen round figure (Regulation 3759 sets no sum). STRUCTURING sits just under it
 # (structuring_fraction) and the rule watches it, so that recall is partly built in.
@@ -91,6 +99,7 @@ class GeneratorConfig:
     split_payment_share: float = 0.003
     round_amount_share: float = 0.90
     unreported_fraud_share: float = 0.10
+    cbu_amounts: bool = False                # usual amounts sized like CBU_2025_BANDS
 
 
 #: The profile being generated, set by generator.build_dataset; make_event reads it.
