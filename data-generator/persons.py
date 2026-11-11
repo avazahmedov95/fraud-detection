@@ -10,7 +10,7 @@ from config import (CARD_LENGTH, CARD_NETWORKS, BANKS_SOURCE, REGIONS,
                     MALE_FIRST, FEMALE_FIRST, SURNAME_STEMS,
                     DECISION_TIME_MEDIAN_SEC, DECISION_TIME_CLIENT_SPREAD,
                     SECOND_DEVICE_SHARE, SECOND_CARD_SHARE,
-                    CBU_2025_BANDS, CBU_AMOUNT_FLOOR)
+                    CBU_2025_BANDS, CBU_AMOUNT_FLOOR, HOUSEHOLD_SIZES, HOUSEHOLD_SHARES)
 
 BANK_BY_BIN = {b["bin"]: b for b in BANKS}
 
@@ -144,9 +144,10 @@ def relatives_of(person, by_household):
             if q.pinfl != person.pinfl]
 
 
-def _cbu_usual(z):
-    """The usual amount at rank z of the normal draw, read off CBU_2025_BANDS,
-    log-uniform inside each band."""
+def _usual_amount(z):
+    """The usual amount at rank z of a standard normal draw, read off CBU_2025_BANDS,
+    log-uniform inside each band: 46.1% under 1 million UZS, about 1.6 million in
+    the middle."""
     shares = np.cumsum([0.0] + [s for _, s in CBU_2025_BANDS])
     edges = np.log([CBU_AMOUNT_FLOOR] + [b for b, _ in CBU_2025_BANDS])
     return float(np.exp(np.interp(0.5 * (1 + erf(z / sqrt(2))), shares, edges)))
@@ -156,9 +157,10 @@ def build_population(config, rng):
     """Return (persons, by_pinfl); household clusters share a region and are relatives."""
     persons, by_pinfl = [], {}
     region_p = _normalise(REGION_WEIGHTS)
+    size_p = _normalise(HOUSEHOLD_SHARES)
     hh_id = 0
     while len(persons) < config.n_persons:
-        size = int(rng.integers(1, 7))          # clusters of 1..6 share a region
+        size = int(rng.choice(HOUSEHOLD_SIZES, p=size_p))   # a household shares a region
         region = str(rng.choice(REGIONS, p=region_p))
         for _ in range(size):
             if len(persons) >= config.n_persons:
@@ -169,13 +171,9 @@ def build_population(config, rng):
                 age = int(rng.integers(1, 30))
             else:
                 age = int(rng.integers(30, 3650))
-            # ~130k UZS median. The same draw gives the CBU-sized amount at the same
-            # rank, so with cbu_amounts only the amounts change.
-            x = rng.normal(11.8, 0.6)
             person = _make_person(
                 rng, region=region, age=age, household_id=hh_id,
-                typical_amount=(_cbu_usual((x - 11.8) / 0.6) if config.cbu_amounts
-                                else float(np.exp(x))),
+                typical_amount=_usual_amount(rng.standard_normal()),
                 active_start=int(rng.integers(6, 11)),
                 active_end=int(rng.integers(18, 24)))
             persons.append(person)

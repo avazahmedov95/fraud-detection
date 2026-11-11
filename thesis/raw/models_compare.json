@@ -1,28 +1,171 @@
 {
- "_about": "31 October 2026: eight kinds of model on the main dataset's current 28 features, one run, read as ml/experiments/models.py at commit b38df9c prints them. 'full': train.py's rows (320,000 to learn with 569 fraud, 80,000 for the cut-off with 171, 100,000 to test with 176), each model's cut-off the F1 peak on the cut-off rows. 'small': TabPFN's terms (5,000 rows to learn, with all 569 fraud; 3,171 for the cut-off; 3,176 to test, with all 176 fraud). Each row is [PR-AUC, ROC-AUC, recall %, precision %, alerts, fit seconds, ms to score 1,000 rows]. sklearn boosting has train.py's settings for LightGBM (400 trees, rate 0.05, 31 leaves, 30 rows a leaf, 80% of the columns, L2 10, no early stopping); 'without_l2' are the library's defaults for the rest.",
+ "_about": "11 November 2026: eight kinds of model on the main dataset's 28 features, the generator on real statistics (amounts, regions, households, trips; data-generator/config.py), one run. 'full': train.py's rows (320,000 to learn with 516 fraud, 80,000 for the cut-off with 144, 100,000 to test with 233), each model's cut-off the F1 peak on the cut-off rows. 'small': TabPFN's terms (5,000 rows to learn, with all 516 fraud; 3,144 for the cut-off; 3,233 to test, with all 233 fraud). Each row is [PR-AUC, ROC-AUC, recall %, precision %, alerts, fit seconds, ms to score 1,000 rows]. Settings as ml/experiments/models.py at b38df9c, sklearn boosting with train.py's (400 trees, rate 0.05, 31 leaves, 30 rows a leaf, 80% of the columns, L2 10, no early stopping); 'without_l2' are the library's defaults for the rest.",
  "full": {
-  "LightGBM, five models (served)": [0.733, 0.998, 69.9, 75.0, 164, 18, 18.1],
-  "XGBoost": [0.736, 0.998, 72.7, 69.9, 183, 3, 0.8],
-  "sklearn boosting": [0.710, 0.998, 71.6, 68.5, 184, 39, 9.1],
-  "random forest": [0.710, 0.997, 67.0, 69.0, 171, 30, 3.6],
-  "logistic regression": [0.516, 0.992, 48.9, 66.7, 129, 1, 0.5],
-  "RBF SVM, 40,569 rows to learn": [0.531, 0.993, 63.6, 48.9, 229, 2, 118.1],
-  "linear SVM": [0.400, 0.985, 35.8, 64.3, 98, 2, 0.6],
-  "TabPFN, 5,000 rows to learn": "not scored: 545 minutes for the cut-off and test rows on this laptop"
+  "LightGBM, five models (served)": [
+   0.6708537220481275,
+   0.9924240648092029,
+   56.652360515021456,
+   78.10650887573965,
+   169,
+   92.8,
+   35.5
+  ],
+  "XGBoost": [
+   0.6701203017971389,
+   0.9947335661189284,
+   66.09442060085837,
+   71.96261682242991,
+   214,
+   11.7,
+   1.1
+  ],
+  "sklearn boosting": [
+   0.6658040551488473,
+   0.992935600033916,
+   62.66094420600859,
+   70.87378640776699,
+   206,
+   33.3,
+   18.6
+  ],
+  "random forest": [
+   0.6249497329017242,
+   0.9881830028773911,
+   55.36480686695279,
+   71.2707182320442,
+   181,
+   52.1,
+   4.0
+  ],
+  "logistic regression": [
+   0.517063758877034,
+   0.9753299866801234,
+   43.776824034334766,
+   75.55555555555556,
+   135,
+   1.8,
+   0.7
+  ],
+  "RBF SVM, 40,516 rows to learn": [
+   0.40325234113153047,
+   0.9667628148693753,
+   39.48497854077253,
+   58.22784810126582,
+   158,
+   3.2,
+   147.0
+  ],
+  "linear SVM": [
+   0.47661760493303873,
+   0.9713872808622632,
+   42.06008583690987,
+   67.58620689655173,
+   145,
+   2.9,
+   0.5
+  ]
  },
  "small": {
-  "TabPFN": [0.986, 0.999, 95.5, 91.3, 184, 2, 98880.6],
-  "LightGBM, five models (served)": [0.949, 0.997, 93.8, 82.5, 200, 2, 29.0],
-  "sklearn boosting": [0.949, 0.997, 92.0, 87.1, 186, 2, 12.6],
-  "random forest": [0.943, 0.996, 93.8, 78.2, 211, 1, 26.5],
-  "XGBoost": [0.940, 0.997, 91.5, 85.6, 188, 0, 1.3],
-  "RBF SVM": [0.933, 0.995, 90.3, 74.0, 215, 0, 52.5],
-  "logistic regression": [0.889, 0.992, 92.0, 64.5, 251, 0, 0.0],
-  "linear SVM": [0.874, 0.987, 88.1, 71.8, 216, 0, 0.0]
+  "TabPFN": [
+   0.9417758069356243,
+   0.9936366237482117,
+   81.11587982832619,
+   92.6470588235294,
+   204,
+   2.2,
+   110605.4
+  ],
+  "LightGBM, five models (served)": [
+   0.9359402552212951,
+   0.9907968526466381,
+   87.55364806866953,
+   88.31168831168831,
+   231,
+   37.9,
+   55.4
+  ],
+  "XGBoost": [
+   0.9326397033234183,
+   0.993035765379113,
+   86.26609442060087,
+   88.93805309734513,
+   226,
+   14.3,
+   1.4
+  ],
+  "sklearn boosting": [
+   0.9311909554719545,
+   0.9918354792560802,
+   80.68669527896996,
+   91.2621359223301,
+   206,
+   19.1,
+   65.7
+  ],
+  "random forest": [
+   0.9339140610919603,
+   0.9922918454935623,
+   81.11587982832619,
+   91.74757281553399,
+   206,
+   0.8,
+   27.9
+  ],
+  "logistic regression": [
+   0.8456084612118101,
+   0.974967095851216,
+   67.38197424892704,
+   85.32608695652173,
+   184,
+   0.0,
+   0.6
+  ],
+  "RBF SVM": [
+   0.8599180319814044,
+   0.9790450643776824,
+   77.25321888412017,
+   80.0,
+   225,
+   0.2,
+   75.5
+  ],
+  "linear SVM": [
+   0.7914567108485719,
+   0.9645894134477825,
+   61.802575107296136,
+   82.28571428571429,
+   175,
+   0.0,
+   0.9
+  ]
  },
  "without_l2": {
-  "full, early stopping as the library sets it": [0.424, 0.903, 54.0, 54.9, 173, 1, 0.6],
-  "full, all 400 trees": [0.417, 0.970, 55.7, 40.5, 242, 40, 36.6],
-  "small": [0.962, 0.997, 93.8, 83.8, 197, 2, 15.2]
+  "full, early stopping as the library sets it": [
+   0.4637411827452149,
+   0.8634388296404444,
+   41.201716738197426,
+   59.62732919254658,
+   161,
+   1.2,
+   0.6
+  ],
+  "full, all 400 trees": [
+   0.3276350519083755,
+   0.9303075952376763,
+   46.78111587982833,
+   36.94915254237288,
+   295,
+   32.6,
+   11.5
+  ],
+  "small": [
+   0.9345224403509974,
+   0.9917782546494993,
+   80.25751072961373,
+   92.11822660098522,
+   203,
+   19.4,
+   32.8
+  ]
  }
 }

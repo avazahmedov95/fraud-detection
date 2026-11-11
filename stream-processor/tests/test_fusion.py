@@ -39,9 +39,10 @@ def test_decision_thresholds():
 def test_mandatory_floor_forces_review():
     # compliance must-flags escalate even when the model score is low
     assert decide(0.10, ["STRUCTURING"]) == "REVIEW"
-    assert decide(0.10, ["DAILY_LIMIT_BREACH"]) == "REVIEW"
-    # a non-mandatory rule does NOT force escalation on its own
+    # a non-mandatory rule does NOT force escalation on its own; nor do the limits,
+    # over which the client confirms with a one-time code
     assert decide(0.10, ["GEO_ANOMALY"]) == "ALLOW"
+    assert decide(0.10, ["DAILY_LIMIT_BREACH", "MONTHLY_LIMIT_BREACH"]) == "ALLOW"
 
 
 # --- the fallback path scales with capability, the fused path does not -------

@@ -1,20 +1,20 @@
 {
-  "exported_at": "2026-10-15T06:00:11+00:00",
-  "commit": "abcdd49f2037ae4d9f9cc76d55e152125c1e4e1f",
+  "exported_at": "2026-11-10T18:44:42+00:00",
+  "commit": "7cca6295f7c7cf5e6293397ac5dcf7a1ae93e9c9",
   "artefacts": {
-    "model.onnx": "2fbf187458d2b040e069446933dd4ee30868f0065efee635c2c25d13e57d71fc",
-    "model.txt": "a305fd6ff593414f2573c9831ea9c2266c58e87ae495af6ae48136817bef4a92",
-    "model.joblib": "3ab0cc05dbec6751b1999a2c868be44e6d4bcca958112e1261d3a7fbbf1623b1",
+    "model.onnx": "c9cb939fc4b4ef2cb8b14cd40bda596aa61cb23018f99b50a9cdd40fc1233ecb",
+    "model.txt": "5710aab85b9bd18d552d76cd11be54c1bcdc730ab506a0208c200916359e24ff",
+    "model.joblib": "c082aa622ed9a65a26ec76a07c70e8426eed6ae1989bcdcf5e33da93d6234433",
     "feature_names.json": "52a877f61c96fe3caf8e0de2295cb177822400846f6779aab3c0d08bfe4486ff",
-    "thresholds.json": "e029555835576b14bd6b9f996a36f2e6fcbc92fbc39da1c383c418feb51f7a65"
+    "thresholds.json": "5f6a05f322aed35657d42d3efbd45f2b3392798a25f162b76dfaec2ad07a516f"
   },
   "dataset": {
     "transactions.csv": {
-      "sha256": "7406cce51a1063d4cdee0d1882dbeb3025f89efa38434dcbfc250c5473f5e9e1",
+      "sha256": "89b8e4ed82a2ea4aaa2c2d4b550b8d436415aea2ed4007f9e212a3944b63b21f",
       "path": "data-generator/out/transactions.csv"
     },
     "persons.csv": {
-      "sha256": "c80f44e2e7403d803f51275c1e854f1cd7ae5cb20c12ad60e713873c457414bc",
+      "sha256": "b156b82bd23c3ae3e0ef2af3bd5b6a75fb0e58d6fb63e54bc51d87d7eb2f4788",
       "path": "data-generator/out/persons.csv"
     }
   },
@@ -61,7 +61,7 @@
     }
   },
   "metrics": {
-    "roc_auc": 0.998360523612467,
-    "pr_auc": 0.7334799586133948
+    "roc_auc": 0.9924240648092029,
+    "pr_auc": 0.6708537220481278
   }
 }

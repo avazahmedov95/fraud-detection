@@ -17,6 +17,7 @@ const RULE_FACTS = {
   AMOUNT_DEVIATION: {AMOUNT_DEVIATION_SIGMA: 4, AMOUNT_DEVIATION_MIN_HISTORY: 5},
   COACHED_SESSION: {COACHED_SESSION_Z: 2},
   DAILY_LIMIT_BREACH: {LIMIT_DAILY: 100000000},
+  MONTHLY_LIMIT_BREACH: {LIMIT_MONTHLY: 412000000},
   MULE_FAN_IN: {MULE_FAN_IN_MIN_SENDERS: 6}
 };
 // The type an alert is named after: the first pattern whose rules fired
@@ -85,9 +86,9 @@ ru: {
       "Redis хранит то, чего не видно из истории одного отправителя: сколько разных людей платили счёту за час, сутки и неделю и сколько денег пришло.",
       "Так ловится дроп-счёт: много людей платят одному счёту, и деньги сразу уходят дальше.",
       "Ещё Redis хранит список карт из подтверждённых мошенничеств. Его начало — прошлые случаи, а пополняет его аналитик, когда блокирует перевод."]],
-    rules: ["Признаки и правила", "Flink", "28 признаков, 10 правил", [
+    rules: ["Признаки и правила", "Flink", "28 признаков, 11 правил", [
       "28 признаков: суммы и привычки отправителя, новизна получателя, скорость переводов, приток денег получателю, новые получатели и плательщики за сутки, звонок во время подтверждения, связь с подтверждёнными мошенниками и другие.",
-      "10 жёстких правил — известные схемы мошенничества. Полные списки — по кнопкам в блоках «Модель» и «Правила» ниже."]],
+      "11 жёстких правил — известные схемы мошенничества. Полные списки — по кнопкам в блоках «Модель» и «Правила» ниже."]],
     model: ["Модель", "LightGBM · ONNX", "оценка риска", [
       "Пять моделей градиентного бустинга на деревьях решений, их ответы усредняются.",
       "Работает внутри Flink как файл ONNX, без обращения к внешнему сервису.",
@@ -104,7 +105,7 @@ ru: {
       "Переводы с риском чуть ниже уровня тревоги ждут около секунды, пока их проверит вторая модель — TabPFN.",
       "Видит мошенничество — перевод задерживается и попадает к аналитику, иначе уходит.",
       "Не ответила за 5 секунд или недоступна — перевод не ждёт дальше: он задерживается для аналитика.",
-      "На отложенных данных в этой полосе было 26 мошенничеств, которые основная модель пропускала. Вторая проверка нашла 14 из них, и доля пойманного мошенничества выросла с 69,9% до 77,8%."]],
+      "На отложенных данных в этой полосе было 37 мошенничеств, которые основная модель пропускала. Вторая проверка нашла 16 из них, и доля пойманного мошенничества выросла с 56,7% до 63,5%."]],
     sink: ["Запись в базу", "Python", "sink-writer", [
       "Читает решения из Kafka и пачками записывает их в ClickHouse; на каждое задержание открывает дело для аналитика.",
       "Если база недоступна, продолжает работать и считает, сколько записей потеряно."]],
@@ -136,7 +137,7 @@ ru: {
     decode: ["Прочитан", "Перевод распакован и проверен."],
     state: ["История отправителя", "Из памяти Flink прочитана история этого отправителя: обычные суммы, получатели, время прошлых переводов."],
     redis: ["Сторона получателя", "Из Redis прочитано, сколько разных людей платили этому счёту за час, сутки и неделю, и нет ли карт этого перевода в списке подтверждённых мошенников."],
-    rules: ["Признаки и правила", "Посчитано 28 признаков и проверены 10 правил. {rules}"],
+    rules: ["Признаки и правила", "Посчитано 28 признаков и проверено 11 правил. {rules}"],
     model: ["Модель", "Модель взвесила все 28 признаков и оценила риск: {score}."],
     decide: ["Решение", "{decision}. {why}"],
     stored: ["Записан в базу", "Решение ушло в Kafka и записано в ClickHouse вместе со временем каждого этапа."],
@@ -206,6 +207,7 @@ ru: {
     AMOUNT_DEVIATION: "Сумма дальше {AMOUNT_DEVIATION_SIGMA} стандартных отклонений от обычной для отправителя; нужно хотя бы {AMOUNT_DEVIATION_MIN_HISTORY} прошлых переводов.",
     COACHED_SESSION: "Во время подтверждения идёт звонок, и человек подтверждает дольше обычного больше чем на {COACHED_SESSION_Z} стандартных отклонения — похоже, им руководят по телефону.",
     DAILY_LIMIT_BREACH: "Переводы за день превысили дневной лимит {LIMIT_DAILY} сум.",
+    MONTHLY_LIMIT_BREACH: "Переводы за 30 дней превысили {LIMIT_MONTHLY} сум. (1000 БРВ: с этой суммы ЦБ следит за переводами).",
     MULE_FAN_IN: "{MULE_FAN_IN_MIN_SENDERS} и больше разных людей заплатили одному счёту за час."
   }
 },
@@ -235,9 +237,9 @@ en: {
       "Redis keeps what one sender's history cannot show: how many different people paid an account in the last hour, day and week, and how much money came in.",
       "That is how a money mule is caught: many people pay one account, and the money moves straight on.",
       "Redis also keeps the list of cards from confirmed frauds. It starts from past cases, and the analyst adds to it on blocking a transfer."]],
-    rules: ["Features and rules", "Flink", "28 features, 10 rules", [
+    rules: ["Features and rules", "Flink", "28 features, 11 rules", [
       "28 features: the sender's amounts and habits, whether the payee is new, how fast transfers come, money flowing into the payee, new payees and payers over a day, a call during confirmation, links to confirmed fraudsters and more.",
-      "10 hard rules — known fraud patterns. The full lists open from the Model and Rules panels below."]],
+      "11 hard rules — known fraud patterns. The full lists open from the Model and Rules panels below."]],
     model: ["The model", "LightGBM · ONNX", "the risk score", [
       "Five gradient-boosted decision-tree models, their answers averaged.",
       "It runs inside Flink as an ONNX file, with no call to an outside service.",
@@ -254,7 +256,7 @@ en: {
       "Transfers with a risk just under the alert level wait about a second while a second model, TabPFN, looks at them.",
       "If it sees fraud, the transfer is held for the analyst; otherwise it goes.",
       "If it has not answered within 5 seconds, or is down, the transfer waits no longer: it is held for the analyst.",
-      "On held-out data this band held 26 frauds the main model missed. The second look found 14 of them, and the share of fraud caught rose from 69.9% to 77.8%."]],
+      "On held-out data this band held 37 frauds the main model missed. The second look found 16 of them, and the share of fraud caught rose from 56.7% to 63.5%."]],
     sink: ["Sink writer", "Python", "sink-writer", [
       "Reads the decisions from Kafka and writes them to ClickHouse in batches; opens a case for the analyst on every hold.",
       "When a database is down it keeps running and counts how many records were lost."]],
@@ -286,7 +288,7 @@ en: {
     decode: ["Read", "The transfer is unpacked and checked."],
     state: ["The sender's history", "This sender's history is read from Flink's memory: usual amounts, payees, the times of earlier transfers."],
     redis: ["The receiver's side", "Redis gives how many different people paid this account in the last hour, day and week, and whether this transfer's cards are on the list of confirmed fraud accounts."],
-    rules: ["Features and rules", "28 features are computed and 10 rules checked. {rules}"],
+    rules: ["Features and rules", "28 features are computed and 11 rules checked. {rules}"],
     model: ["The model", "The model weighs all 28 features and scores the risk: {score}."],
     decide: ["The decision", "{decision}. {why}"],
     stored: ["Written down", "The decision went to Kafka and was written to ClickHouse with the time of every stage."],
@@ -356,6 +358,7 @@ en: {
     AMOUNT_DEVIATION: "An amount more than {AMOUNT_DEVIATION_SIGMA} standard deviations from the sender's usual, with at least {AMOUNT_DEVIATION_MIN_HISTORY} earlier transfers.",
     COACHED_SESSION: "A call is in progress while the person confirms, and they take more than {COACHED_SESSION_Z} standard deviations longer than usual — someone seems to be guiding them by phone.",
     DAILY_LIMIT_BREACH: "The day's transfers passed the {LIMIT_DAILY} UZS daily limit.",
+    MONTHLY_LIMIT_BREACH: "The 30 days' transfers passed {LIMIT_MONTHLY} UZS (1,000 BRV: from this sum the Central Bank watches transfers).",
     MULE_FAN_IN: "{MULE_FAN_IN_MIN_SENDERS} or more different people paid one account within an hour."
   }
 }};

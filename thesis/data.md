@@ -16,8 +16,10 @@ result from a real bank.
 
 ## How the generator works
 
-**People.** 50,000 people in households of 1 to 6. A household shares a region,
-and its members count as relatives. The 14 regions are weighted by population.
+**People.** 50,000 people in households of 1 to 8, about 5 on average and 61% of
+households with 5 or more (Statistics Agency surveys, 2023-2025). A household shares
+a region, and its members count as relatives. The 14 regions are weighted by their
+population on 1 January 2026 (Statistics Agency).
 Every card number starts with a real bank's BIN, and banks are chosen by their
 number of cards in circulation (Central Bank figures, 1 April 2026). A fifth of
 people also receive money on a card at a second bank.
@@ -25,11 +27,12 @@ people also receive money on a card at a second bank.
 **Normal transfers.**
 - Each person has 3 to 8 regular payees, about a third of them relatives; 5% of
   transfers go to someone new.
-- Amounts centre on each person's own usual amount (about 133,000 UZS in the
-  middle, our figure), and 90% are round sums, as people really send. Real
-  transfers are larger; `results.md` measures what that changes.
+- Each person's usual amount follows the Central Bank's 2025 figures for P2P
+  transfers (46.1% under 1 million UZS, about 1.6 million in the middle);
+  amounts centre on it, and 90% are round sums, as people really send.
 - A few people send very often, most send rarely.
-- 18% of people travel between regions at road speed, so a transfer from another
+- 22% of people travel between regions in a month, at road speed (137.7 million
+  trips inside the country in 2025, Statistics Agency), so a transfer from another
   region is not by itself suspicious.
 - 10% of normal transfers are confirmed during a phone call.
 
@@ -57,12 +60,12 @@ says "normal", as happens in a real bank.
 
 ## The dataset we use
 
-Seed 42: 500,000 transfers in January 2025 (30 days). 916 of them are labelled
-fraud (0.18%): APP 303, mule 249, account takeover 182, structuring 182. Real card
+Seed 42: 500,000 transfers in January 2025 (30 days). 893 of them are labelled
+fraud (0.18%): APP 314, mule 221, account takeover 187, structuring 171. Real card
 traffic is about 0.17% fraud, so the rate is realistic.
 
 The data is split by time. The model learns on the first 80% and is tested on the
-last 20%: the last six days, 100,000 transfers, 176 of them fraud.
+last 20%: the last six days, 100,000 transfers, 233 of them fraud.
 
 ## What the generator does not model
 

@@ -33,7 +33,8 @@ REGISTRY = (
                   "vel_10m", "vel_1h", "distinct_payees_10m", "sub_threshold_1h",
                   "secs_since_last", "daily_sum_ratio", "hour"),
         rules=("NEW_PAYEE_HIGH_AMOUNT", "VELOCITY", "STRUCTURING",
-               "DISTINCT_PAYEE_BURST", "AMOUNT_DEVIATION", "DAILY_LIMIT_BREACH"),
+               "DISTINCT_PAYEE_BURST", "AMOUNT_DEVIATION", "DAILY_LIMIT_BREACH",
+               "MONTHLY_LIMIT_BREACH"),
     ),
     Capability(
         key="receiver_velocity",
@@ -170,6 +171,7 @@ def _rule_weights():
         "AMOUNT_DEVIATION": "W_AMOUNT_DEVIATION",
         "COACHED_SESSION": "W_COACHED_SESSION",
         "DAILY_LIMIT_BREACH": "W_DAILY_LIMIT",
+        "MONTHLY_LIMIT_BREACH": "W_MONTHLY_LIMIT",
         "MULE_FAN_IN": "W_MULE_FAN_IN",
     }
     return {rule: getattr(C, const) for rule, const in explicit.items()}

@@ -13,12 +13,12 @@
      week and month, how much came in over a day, which cards it dealt with, and
      whether any of them belong to confirmed frauds.
    - It computes 28 features (numbers that describe the transfer and its context)
-     and runs 10 hard rules.
+     and runs 11 hard rules.
    - The model gives a risk score from 0 to 1. It is five LightGBM models averaged
      into one, run inside Flink as an ONNX file.
    - The decision:
      - **hold** (REVIEW) when the risk is at or above the cut-off, or when a rule
-       the regulator requires fired (STRUCTURING, DAILY_LIMIT_BREACH);
+       the regulator requires fired (STRUCTURING);
      - **second look** when the risk is just under the cut-off;
      - otherwise **allow**.
    - Every decision goes to the topic `transactions.scored`, with its 28 feature
@@ -81,7 +81,7 @@ The system never blocks a transfer by itself. A person does.
 - **Confirmed fraud accounts (3):** whether the payee or the sender was in a
   confirmed fraud, and how many of the payee's contacts of the last week were.
 
-## The 10 rules
+## The 11 rules
 
 | Rule | Fires when |
 |---|---|
@@ -90,6 +90,7 @@ The system never blocks a transfer by itself. A person does.
 | DISTINCT_PAYEE_BURST | more than 5 different payees in 10 minutes |
 | STRUCTURING | 3 or more transfers in an hour just under the 10,000,000 UZS threshold |
 | DAILY_LIMIT_BREACH | more than 100,000,000 UZS in a day |
+| MONTHLY_LIMIT_BREACH | more than 412,000,000 UZS in 30 days (1,000 BRV, from which the Central Bank watches transfers) |
 | AMOUNT_DEVIATION | an amount far above the sender's usual (more than 4 standard deviations) |
 | GEO_ANOMALY | a transfer from a region other than the sender's usual one |
 | IMPOSSIBLE_TRAVEL | the sender would have to travel faster than 900 km/h between regions |

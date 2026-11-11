@@ -35,42 +35,42 @@ band.
 ## Results on the held-out days
 
 The main dataset (`data-generator`) has 500,000 transfers. The last 100,000 (the
-last six days) are kept for testing; 176 of them are fraud. `models/metrics.json`
+last six days) are kept for testing; 233 of them are fraud. `models/metrics.json`
 holds the exact figures.
 
 | metric | model | rules only |
 |---|---|---|
-| ROC-AUC | 0.998 | - |
-| PR-AUC | 0.733 | - |
-| precision at REVIEW | 0.750 | 0.011 |
-| recall at REVIEW | 0.699 | 0.142 |
-| F1 at REVIEW | 0.724 | - |
+| ROC-AUC | 0.992 | - |
+| PR-AUC | 0.671 | - |
+| precision at REVIEW | 0.781 | 0.004 |
+| recall at REVIEW | 0.567 | 0.167 |
+| F1 at REVIEW | 0.657 | - |
 
-Recall by fraud type (at REVIEW): STRUCTURING 86.2%, APP 55.6%, ATO 85.7%, MULE 60.0%.
-This run: cut at REVIEW = 0.1803.
+Recall by fraud type (at REVIEW): STRUCTURING 61.7%, APP 30.1%, ATO 75.6%, MULE 61.3%.
+This run: cut at REVIEW = 0.2724.
 
 The model reads 28 features (`stream-processor/capabilities.py`): three come from
 the memory of confirmed fraud accounts, four look at the last day.
 
 ## The second look
 
-`second_look.py` takes the 100 highest risk scores just under the cut-off (0.0504 to
-0.1803) as the band, and chooses TabPFN's own cut-off inside it (0.9092). TabPFN
-learns from two parts of the training data. On the held-out days the band holds 107
-transfers and 26 of the frauds the model misses; the second look holds 21 of them,
-14 of them fraud. Lowering the cut-off to give the same 21 alerts would catch 7 -
-**recall 69.9% -> 77.8% for alerts 164 -> 185**.
+`second_look.py` takes the 100 highest risk scores just under the cut-off (0.0487 to
+0.2724) as the band, and chooses TabPFN's own cut-off inside it (0.9062). TabPFN
+learns from two parts of the training data. On the held-out days the band holds 138
+transfers and 37 of the frauds the model misses; the second look holds 38 of them,
+16 of them fraud. Lowering the cut-off to give the same 38 alerts would catch 17 -
+**recall 56.7% -> 63.5% for alerts 169 -> 207**.
 
-On 20 fresh datasets (seeds 201-220, 3,901 test frauds), averages with 95% intervals:
+On 20 fresh datasets (seeds 201-220, 3,642 test frauds), averages with 95% intervals:
 
 | system | recall | precision | F1 | alerts | caught |
 |---|---|---|---|---|---|
-| the model alone | 64.5% ± 2.5 | 78.3% ± 3.6 | 70.3% ± 1.7 | 3,238 | 2,515 |
-| a cut-off lowered to as many alerts | 70.7% ± 1.9 | 69.6% ± 3.5 | 69.8% ± 2.1 | 3,988 | 2,756 |
-| **the second look** | **72.9% ± 1.8** | 71.8% ± 3.5 | **72.0% ± 2.1** | 3,988 | **2,842** |
+| the model alone | 59.9% ± 2.3 | 74.4% ± 3.5 | 66.0% ± 1.4 | 2,963 | 2,179 |
+| a cut-off lowered to as many alerts | 65.7% ± 2.0 | 65.6% ± 3.8 | 65.2% ± 1.6 | 3,714 | 2,393 |
+| **the second look** | **66.8% ± 2.0** | 66.7% ± 4.0 | **66.3% ± 1.8** | 3,714 | **2,431** |
 
-The second look beats a lowered cut-off on 17 of 20 datasets and ties on 3, F1 +2.2
-[+1.6, +2.8].
+The second look beats a lowered cut-off on 14 of 20 datasets, ties on 2 and loses on
+4, F1 +1.1 [+0.5, +1.7].
 
 ## Retraining on people's decisions
 
@@ -109,11 +109,11 @@ retrained model beat the old one in all 30 runs:
 
 | new scheme | known to the bank | PR-AUC, old | retrained | all known | its frauds caught: old -> retrained (all known) |
 |---|---|---|---|---|---|
-| none | 67% | 0.678 | 0.732 | 0.746 | - |
-| mules | 54% | 0.540 | 0.644 | 0.710 | 10 -> 24 of 337 (59) |
-| APP | 55% | 0.620 | 0.682 | 0.727 | 46 -> 72 of 401 (94) |
-| account takeover | 56% | 0.596 | 0.694 | 0.741 | 45 -> 91 of 234 (160) |
-| structuring | 55% | 0.574 | 0.687 | 0.737 | 45 -> 123 of 273 (186) |
+| none | 53% | 0.596 | 0.664 | 0.667 | - |
+| mules | 43% | 0.518 | 0.595 | 0.609 | 13 -> 26 of 264 (35) |
+| APP | 46% | 0.540 | 0.628 | 0.648 | 36 -> 58 of 375 (76) |
+| account takeover | 46% | 0.480 | 0.572 | 0.604 | 57 -> 74 of 272 (89) |
+| structuring | 44% | 0.501 | 0.612 | 0.639 | 15 -> 54 of 211 (78) |
 
-It catches 2.1 times as many frauds of a new scheme: 310 against 146 of 1,245.
-Knowing every fraud would catch 499; the gap is the labels a bank never gets.
+It catches 1.8 times as many frauds of a new scheme: 212 against 121 of 1,122.
+Knowing every fraud would catch 278; the gap is the labels a bank never gets.

@@ -3,7 +3,7 @@
 The PyFlink job that decides every transfer before it settles. It reads
 `transactions.raw`, keeps each sender's history in Flink state (forgotten after 90
 days of silence, `SENDER_STATE_TTL_DAYS`) and each payee's side in Redis, computes
-28 features, runs 10 hard rules, scores the model (ONNX) and decides: ALLOW, REVIEW
+28 features, runs 11 hard rules, scores the model (ONNX) and decides: ALLOW, REVIEW
 (held for the analyst) or SECOND_LOOK (just under the cut-off, sent to TabPFN in
 `second-look/`). Every decision goes to `transactions.scored` with its feature
 values, where the sink writer opens a case for each hold.
@@ -12,7 +12,7 @@ values, where the sink writer opens a case for each hold.
 |---|---|
 | `fraud_job.py` | the job: read, state, Redis, features, rules, model, decision, stage times |
 | `features.py` | the 28 features; training replays the same code (`ml/dataset.py`) |
-| `rules.py` | the 10 hard rules and the sender and payee state they read |
+| `rules.py` | the 11 hard rules and the sender and payee state they read |
 | `fusion.py` | the decision from the model's score and the rules, and the alert's type |
 | `capabilities.py` | what the bank can observe, and so which features and rules are on |
 | `receiver_store.py` | the payee's side in Redis: its transfers of the day, its payers of the month and who is new among them, contacts, confirmed fraud accounts |
@@ -25,7 +25,8 @@ values, where the sink writer opens a case for each hold.
 
 A transfer is held when the model's risk is at or above the cut-off chosen in
 training (`thresholds.json`), or when a rule the regulator requires fired
-(STRUCTURING, DAILY_LIMIT_BREACH). Just under the cut-off it waits for the second
+(STRUCTURING). The daily and 30-day limits do not hold alone: over a bank's limit the
+client confirms with a one-time code. Just under the cut-off it waits for the second
 look; when the second look is not answering, the job holds it itself. The system
 never blocks on its own: a person blocks or releases what it holds. The other rules
 name the alert's type and give the analyst a reason.

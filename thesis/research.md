@@ -50,17 +50,16 @@ neutral. The whole system runs on Apache Flink.
 
 1. **What the bank can see matters more than the method.** On five fresh datasets,
    without the payee's side (who pays this card, the counterparties over a day and
-   a week, the memory of confirmed accounts) PR-AUC fell from 0.748 to 0.555 and F1
-   from 71.7% to 55.6%. The app's session signals add less (PR-AUC 0.019); the
-   region and a new device add nothing to the model, a family link about one point
-   of F1. The region still serves one rule: it catches a session from a place the
-   person could not have reached in time, and held 7 of 38,966 legitimate moves
+   a week, the memory of confirmed accounts) PR-AUC fell from 0.665 to 0.483 and F1
+   from 64.6% to 49.0%. The app's session signals add less (PR-AUC 0.016); the
+   region, a new device and a family link add nothing to the model. The region still serves one rule: it catches a session from a place the
+   person could not have reached in time, and held 13 of 47,804 legitimate moves
    between regions (`results.md`).
 2. **Money flowing into a mule is invisible from the sender's side.** The stream is
    split by sender, so each sender sees one ordinary transfer; 81% of mule transfers
    are of this kind. So the payee's side is kept in Redis. Counting, over the last
    day, the payee's payers who are new to it and the sender's first-time payees
-   raised F1 by 2.6 points on all of 20 generated datasets (`results.md`).
+   raised F1 by 1.3 points, on 16 of 20 generated datasets (`results.md`).
 3. **The sending bank usually does not know who owns the receiving card.** Only
    7% of transfers go to a client of the same bank. So the payee's account age,
    a popular fraud signal, is unknown for 93% of transfers, and we removed it. This
@@ -68,8 +67,8 @@ neutral. The whole system runs on Apache Flink.
 4. **Data from people helps most now.** A memory of the accounts in confirmed
    frauds, built from analysts' decisions, raised F1 on IBM AML in all five runs, by
    3.7 to 6.3 points. In a month through the running system, false holds fell from
-   249 in the first ten days to 98 in the last eleven as the history and the memory
-   grew. Retraining on people's decisions catches 2.1 times as many frauds of a new
+   155 in the first ten days to 58 in the last eleven as the history and the memory
+   grew. Retraining on people's decisions catches 1.8 times as many frauds of a new
    scheme (`results.md`).
 5. **Time is lost in waiting, not in the model.** The model takes 0.4 ms and the
    job's own work about 3 ms. The rest of each decision is the transfer waiting
@@ -93,9 +92,8 @@ neutral. The whole system runs on Apache Flink.
 
 - The data is generated. Every figure is a design target, not a result from a real
   bank.
-- Our normal amounts are about ten times smaller than real ones (Central Bank, 2025
-  figures). With real-sized amounts F1 on the main dataset falls from 72.4% to 67.8%
-  (`results.md`).
+- Most of the generator's settings are ours; the amounts, banks, regions,
+  households and trips follow official figures (`data.md`).
 - Everything runs on one laptop, so the speed figures depend on power and load.
 - About a tenth of fraud is never reported, as in a real bank.
 - The generated data has no weekly or monthly rhythm, so the hour of day is a weak

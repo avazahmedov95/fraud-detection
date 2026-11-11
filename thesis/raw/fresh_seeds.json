@@ -1,304 +1,304 @@
 {
- "_about": "15 October 2026: the twenty-dataset test again on fresh seeds 201-220 (3,901 test frauds), the 28 features, read as day_features_seeds.json: five LightGBM models on the first 64%, the cut-off and the second look's band on the next 16%, the last 20% read once. Each system is [frauds caught, alerts].",
+ "_about": "11 November 2026: the twenty-dataset test on fresh seeds 201-220 (3,642 test frauds), the generator on real statistics (amounts, regions, households, trips; data-generator/config.py), the 28 features: five LightGBM models on the first 64%, the cut-off and the second look's band on the next 16%, the last 20% read once. Each system is [frauds caught, alerts].",
  "seeds": {
   "201": {
-   "frauds": 199,
+   "frauds": 216,
    "model": [
-    124,
-    159
+    135,
+    194
    ],
    "lowered": [
-    132,
-    183
+    151,
+    282
    ],
    "second": [
-    137,
-    183
+    153,
+    282
    ]
   },
   "202": {
-   "frauds": 193,
+   "frauds": 169,
    "model": [
-    112,
-    126
+    99,
+    133
    ],
    "lowered": [
-    142,
-    209
+    113,
+    174
    ],
    "second": [
-    149,
-    209
+    114,
+    174
    ]
   },
   "203": {
-   "frauds": 204,
+   "frauds": 197,
    "model": [
-    126,
-    147
+    121,
+    165
    ],
    "lowered": [
-    149,
-    215
+    135,
+    216
    ],
    "second": [
-    156,
-    215
+    139,
+    216
    ]
   },
   "204": {
-   "frauds": 236,
+   "frauds": 174,
    "model": [
-    139,
-    161
+    118,
+    159
    ],
    "lowered": [
-    158,
-    204
+    120,
+    179
    ],
    "second": [
-    166,
-    204
+    119,
+    179
    ]
   },
   "205": {
-   "frauds": 207,
+   "frauds": 185,
    "model": [
-    147,
-    182
+    126,
+    209
    ],
    "lowered": [
-    158,
-    205
+    134,
+    252
    ],
    "second": [
-    160,
-    205
+    134,
+    252
    ]
   },
   "206": {
-   "frauds": 206,
+   "frauds": 181,
    "model": [
-    139,
-    160
+    103,
+    121
    ],
    "lowered": [
-    154,
-    200
+    122,
+    165
    ],
    "second": [
-    156,
-    200
+    126,
+    165
    ]
   },
   "207": {
-   "frauds": 180,
+   "frauds": 178,
    "model": [
-    104,
-    145
+    112,
+    168
    ],
    "lowered": [
-    108,
-    155
+    118,
+    195
    ],
    "second": [
-    112,
-    155
+    121,
+    195
    ]
   },
   "208": {
-   "frauds": 186,
+   "frauds": 189,
    "model": [
-    131,
-    184
+    109,
+    135
    ],
    "lowered": [
-    138,
-    210
+    124,
+    166
    ],
    "second": [
-    139,
-    210
+    122,
+    166
    ]
   },
   "209": {
-   "frauds": 179,
+   "frauds": 152,
    "model": [
-    130,
-    177
+    96,
+    142
    ],
    "lowered": [
-    131,
-    189
+    108,
+    187
    ],
    "second": [
-    133,
-    189
+    110,
+    187
    ]
   },
   "210": {
-   "frauds": 162,
+   "frauds": 170,
    "model": [
-    101,
-    134
+    100,
+    160
    ],
    "lowered": [
-    113,
-    184
+    112,
+    210
    ],
    "second": [
-    120,
-    184
+    111,
+    210
    ]
   },
   "211": {
-   "frauds": 172,
+   "frauds": 180,
    "model": [
-    117,
-    166
+    111,
+    155
    ],
    "lowered": [
-    129,
-    205
+    112,
+    167
    ],
    "second": [
-    135,
-    205
+    114,
+    167
    ]
   },
   "212": {
-   "frauds": 227,
+   "frauds": 153,
    "model": [
-    147,
-    183
-   ],
-   "lowered": [
-    160,
-    216
-   ],
-   "second": [
-    166,
-    216
-   ]
-  },
-  "213": {
-   "frauds": 202,
-   "model": [
-    143,
-    183
-   ],
-   "lowered": [
-    152,
-    205
-   ],
-   "second": [
-    154,
-    205
-   ]
-  },
-  "214": {
-   "frauds": 165,
-   "model": [
-    96,
-    123
-   ],
-   "lowered": [
-    110,
-    169
-   ],
-   "second": [
-    115,
-    169
-   ]
-  },
-  "215": {
-   "frauds": 187,
-   "model": [
-    100,
+    87,
     111
    ],
    "lowered": [
-    121,
-    170
+    96,
+    148
    ],
    "second": [
-    128,
-    170
+    101,
+    148
+   ]
+  },
+  "213": {
+   "frauds": 176,
+   "model": [
+    107,
+    147
+   ],
+   "lowered": [
+    119,
+    183
+   ],
+   "second": [
+    122,
+    183
+   ]
+  },
+  "214": {
+   "frauds": 218,
+   "model": [
+    126,
+    165
+   ],
+   "lowered": [
+    146,
+    221
+   ],
+   "second": [
+    146,
+    221
+   ]
+  },
+  "215": {
+   "frauds": 185,
+   "model": [
+    99,
+    128
+   ],
+   "lowered": [
+    107,
+    150
+   ],
+   "second": [
+    112,
+    150
    ]
   },
   "216": {
-   "frauds": 179,
+   "frauds": 218,
    "model": [
-    126,
-    166
+    121,
+    153
    ],
    "lowered": [
-    132,
-    185
+    131,
+    174
    ],
    "second": [
-    132,
-    185
+    134,
+    174
    ]
   },
   "217": {
-   "frauds": 226,
+   "frauds": 155,
    "model": [
-    132,
-    166
+    92,
+    121
    ],
    "lowered": [
-    150,
-    233
+    95,
+    144
    ],
    "second": [
-    159,
-    233
+    98,
+    144
    ]
   },
   "218": {
-   "frauds": 162,
+   "frauds": 178,
    "model": [
-    113,
-    206
+    122,
+    149
    ],
    "lowered": [
-    122,
-    271
+    127,
+    176
    ],
    "second": [
-    122,
-    271
+    132,
+    176
    ]
   },
   "219": {
-   "frauds": 197,
+   "frauds": 193,
    "model": [
-    132,
-    175
+    94,
+    103
    ],
    "lowered": [
-    137,
-    189
+    110,
+    132
    ],
    "second": [
-    143,
-    189
+    111,
+    132
    ]
   },
   "220": {
-   "frauds": 232,
+   "frauds": 175,
    "model": [
-    156,
-    184
+    101,
+    145
    ],
    "lowered": [
-    160,
-    191
+    113,
+    193
    ],
    "second": [
-    160,
-    191
+    112,
+    193
    ]
   }
  }

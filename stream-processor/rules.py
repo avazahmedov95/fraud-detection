@@ -1,4 +1,4 @@
-"""The 10 rules over features.py's features: the rule score, the rules that fired and
+"""The 11 rules over features.py's features: the rule score, the rules that fired and
 the model's feature vector. No Flink or Redis, so training replays it unchanged."""
 
 from collections import deque, Counter
@@ -25,6 +25,7 @@ class SenderState:
     payee_times: dict = field(default_factory=dict)     # payee -> last paid
     new_payees: deque = field(default_factory=deque)    # (ts, amount) to a first-time payee, a day
     events: deque = field(default_factory=deque)        # (ts, amount, payee)
+    month: deque = field(default_factory=deque)         # (ts, amount), 30 days
     region_counts: Counter = field(default_factory=Counter)
     last_region: str = ""
     last_region_ts: float = 0.0
@@ -70,6 +71,8 @@ def evaluate(event: dict, state: SenderState, now: float,
         hits.append("COACHED_SESSION"); score += C.W_COACHED_SESSION
     if on("DAILY_LIMIT_BREACH") and f["daily_sum_ratio"] > 1.0:
         hits.append("DAILY_LIMIT_BREACH"); score += C.W_DAILY_LIMIT
+    if on("MONTHLY_LIMIT_BREACH") and f["monthly_sum_ratio"] > 1.0:
+        hits.append("MONTHLY_LIMIT_BREACH"); score += C.W_MONTHLY_LIMIT
     if on("MULE_FAN_IN") and f["rcv_distinct_senders_1h"] >= C.MULE_FAN_IN_MIN_SENDERS:
         hits.append("MULE_FAN_IN"); score += C.W_MULE_FAN_IN
 

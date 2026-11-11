@@ -340,7 +340,7 @@ def test_the_queue_filter_finds_what_held_each_transfer():
              "disposition": "NEW", **kw} for i, kw in enumerate([
                  {"ml_score": 0.5},                                         # the model
                  {"ml_score": 0.02, "rule_hits": ["STRUCTURING"]},          # a hard rule
-                 {"ml_score": 0.5, "rule_hits": ["DAILY_LIMIT_BREACH"]},    # both
+                 {"ml_score": 0.5, "rule_hits": ["STRUCTURING"]},           # both
                  {"ml_score": 0.07, "final_score": 0.95, "model_version": "second-look:t"},
                  {"ml_score": None, "rule_hits": ["VELOCITY"]}])]           # no model: the rules
 

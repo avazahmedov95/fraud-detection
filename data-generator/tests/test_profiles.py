@@ -41,14 +41,12 @@ def test_roundness_does_not_mark_the_class(restore_profile):
     assert abs(legit - fraud) < 0.10, (legit, fraud)
 
 
-def test_cbu_amounts_change_only_the_amounts(restore_profile):
-    """The same seed with CBU-sized amounts: the same people, transfers and fraud,
-    so a difference in results comes from the amounts alone."""
-    small = dict(n_persons=2000, n_transactions=20000, fraud_rate=0.02, seed=3)
-    ours, _ = build_dataset(C.GeneratorConfig(**small))
-    cbu, _ = build_dataset(C.GeneratorConfig(**small, cbu_amounts=True))
-    changed = {c for c in ours.columns if not ours[c].equals(cbu[c])}
-    assert changed <= {"transaction_id", "amount_uzs", "sender_balance_before"}
-    legit = cbu.amount_uzs[cbu.label_is_fraud == 0]
-    assert 0.41 < (legit < 1_000_000).mean() < 0.51       # 46.1% in 2025
+def test_normal_amounts_follow_the_central_banks_bands(restore_profile):
+    """In 2025, 46.1% of P2P transfers were under 1 million UZS and 71.5% under 10
+    million (CBU_2025_BANDS)."""
+    df, _ = build_dataset(C.GeneratorConfig(n_persons=2000, n_transactions=20000,
+                                            fraud_rate=0.02, seed=3))
+    legit = df.amount_uzs[df.label_is_fraud == 0]
+    assert 0.41 < (legit < 1_000_000).mean() < 0.51
+    assert 0.66 < (legit < 10_000_000).mean() < 0.77
 

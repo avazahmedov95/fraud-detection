@@ -350,7 +350,7 @@ ru: {
     DISTINCT_PAYEE_BURST: "много разных получателей за 10 минут",
     GEO_ANOMALY: "необычный регион", IMPOSSIBLE_TRAVEL: "невозможное перемещение",
     AMOUNT_DEVIATION: "сумма намного выше обычной", COACHED_SESSION: "идёт звонок, долгое подтверждение",
-    DAILY_LIMIT_BREACH: "превышен дневной лимит", MULE_FAN_IN: "много отправителей на один счёт за час"},
+    DAILY_LIMIT_BREACH: "превышен дневной лимит", MONTHLY_LIMIT_BREACH: "превышен месячный лимит", MULE_FAN_IN: "много отправителей на один счёт за час"},
   feat: {log_amount: "сумма", amount_to_mean: "сумма к средней у отправителя", amount_z: "сумма к обычному разбросу",
     is_new_payee: "получатель новый", vel_10m: "переводов за 10 минут", vel_1h: "переводов за час",
     distinct_payees_10m: "разных получателей за 10 минут", sub_threshold_1h: "переводов чуть ниже порога за час",
@@ -463,13 +463,13 @@ en: {
     DISTINCT_PAYEE_BURST: "many distinct payees in 10 minutes",
     GEO_ANOMALY: "unusual region", IMPOSSIBLE_TRAVEL: "impossible travel",
     AMOUNT_DEVIATION: "amount far above usual", COACHED_SESSION: "call in progress, slow confirmation",
-    DAILY_LIMIT_BREACH: "daily limit exceeded", MULE_FAN_IN: "many senders into one account within an hour"},
+    DAILY_LIMIT_BREACH: "daily limit exceeded", MONTHLY_LIMIT_BREACH: "30-day limit exceeded", MULE_FAN_IN: "many senders into one account within an hour"},
   feat: {}
 }};
 
 // The job's MANDATORY_REVIEW_RULES (stream-processor/config.py): these send a
 // transfer to review by themselves.
-const MUST = new Set(["STRUCTURING", "DAILY_LIMIT_BREACH"]);
+const MUST = new Set(["STRUCTURING"]);
 const PARTS = ["kafka", "clickhouse", "job", "data"];
 const FRAUD_KINDS = ["APP", "ATO", "MULE", "STRUCTURING"];
 

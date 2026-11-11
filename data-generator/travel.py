@@ -31,7 +31,10 @@ MIN_TRAVEL_DISTANCE_KM = _DC.MIN_TRAVEL_DISTANCE_KM
 # make the negative control HARDER (more chance of looking impossible), not easier.
 TRAVEL_SPEED_KMH = 70.0
 
-TRIP_SHARE = 0.18          # share of people who travel at all in the period
+# Share of people who travel at all in the period. 137.7 million trips inside the
+# country in 2025 (Statistics Agency) are 0.30 a person a month; a traveller here makes
+# 1.39 on average (one or two, none to their own region), so 0.30 / 1.39.
+TRIP_SHARE = 0.22
 MAX_TRIPS = 2
 STAY_HOURS = (12, 96)      # how long a trip lasts
 

@@ -198,7 +198,7 @@ def _decisions(rec):
 
 
 #: The job's MANDATORY_REVIEW_RULES: these hold a transfer alone.
-MANDATORY = ("STRUCTURING", "DAILY_LIMIT_BREACH")
+MANDATORY = ("STRUCTURING",)
 
 
 def _held_by(case, cut):

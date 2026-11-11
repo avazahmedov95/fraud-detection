@@ -1,5 +1,6 @@
 """Configuration for the synthetic P2P generator. Real-world figures here are
-chosen placeholders, not sourced values."""
+chosen placeholders, not sourced values, except the amounts (CBU_2025_BANDS), the
+banks (banks.csv), the regions and households, and the trips (travel.py)."""
 
 from dataclasses import dataclass
 from collections import Counter
@@ -35,13 +36,13 @@ CARD_NETWORKS = {
 CARD_LENGTH = 16  # 16-digit PAN with a valid Luhn check digit
 
 # --- Currency & amounts (UZS) -----------------------------------------------
-# Clips; each person also has a typical amount of their own.
+# Clips of the fraud and look-alike amounts; each person also has a usual amount.
 AMOUNT_MIN = 1_000
 AMOUNT_MAX = 50_000_000
 
 # P2P transfers in 2025 by size, as shares of their number (Central Bank of Uzbekistan,
 # Telegram, 20 February 2026): (upper bound, share). The 10,000 floor and the 1 billion
-# top are ours. With cbu_amounts, each person's usual amount is drawn from these bands.
+# top are ours. Each person's usual amount is drawn from these bands.
 CBU_2025_BANDS = ((1_000_000, 0.461), (5_000_000, 0.168), (10_000_000, 0.086),
                   (50_000_000, 0.183), (100_000_000, 0.054), (200_000_000, 0.032),
                   (500_000_000, 0.014), (1_000_000_000, 0.002))
@@ -61,9 +62,15 @@ REGIONS = [
     "Fergana", "Namangan", "Kashkadarya", "Surkhandarya", "Navoi",
     "Jizzakh", "Syrdarya", "Khorezm", "Karakalpakstan",
 ]
-# Rough population weighting (Tashkent heaviest).
-REGION_WEIGHTS = [0.18, 0.09, 0.11, 0.05, 0.10, 0.11, 0.09, 0.10,
-                  0.04, 0.03, 0.04, 0.02, 0.03, 0.01]
+# Permanent population on 1 January 2026, thousands (Statistics Agency, stat.uz).
+REGION_WEIGHTS = [3178.1, 3160.7, 4379.8, 2107.0, 3521.8, 4223.0, 3190.8, 3717.0,
+                  3011.0, 1111.9, 1566.9, 946.3, 2069.2, 2053.2]
+
+# Households by number of members, % (Statistics Agency surveys, 2023-2025): one 3.2,
+# two 6.9, three 10.7, four 16.7, five 23.4, six or more 38.0, the last spread over six
+# to eight so the mean is about 5.0 members, as the Agency reports.
+HOUSEHOLD_SIZES = (1, 2, 3, 4, 5, 6, 7, 8)
+HOUSEHOLD_SHARES = (3.2, 6.9, 10.7, 16.7, 23.4, 12.7, 12.7, 12.6)
 
 
 @dataclass
@@ -99,7 +106,6 @@ class GeneratorConfig:
     split_payment_share: float = 0.003
     round_amount_share: float = 0.90
     unreported_fraud_share: float = 0.10
-    cbu_amounts: bool = False                # usual amounts sized like CBU_2025_BANDS
 
 
 #: The profile being generated, set by generator.build_dataset; make_event reads it.

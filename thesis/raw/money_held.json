@@ -1,33 +1,105 @@
 {
- "_about": "31 October 2026: the money of the frauds the system holds on the main dataset's last six days, read from the served model (ml/models/model.txt), its cut-off and the second look's saved band, cut-off and context (second_look.json, second_look.npz). The row counts match results.md: 164 alerts with 123 frauds, 185 with 137. Amounts in UZS, from the generated data. 7 November 2026: the model's holds by type, and the rules alone (the job with no model: fusion.decide with cep_only, cut-off 0.40, the CSV replayed through ml/dataset.build_matrix). The victims' money is APP, ATO and MULE; structuring is the client's own money.",
+ "_about": "11 November 2026: the money of the frauds the system holds on the main dataset's last six days, the generator on real statistics (amounts, regions, households, trips; data-generator/config.py): the served model (ml/models/model.txt) at its cut-off, the second look's saved band, cut-off and context (second_look.json, second_look.npz), and the rules alone (fusion.decide with cep_only, the 11 rules). 169 alerts with 132 frauds; 207 with 148. Amounts in UZS. The victims' money is APP, ATO and MULE; structuring is the client's own money.",
  "transfers": 100000,
- "all_money_uzs": 33421500341,
- "fraud_rows": 176,
- "fraud_money_uzs": 499442755,
- "model": {"alerts": 164, "fraud_held": 123, "fraud_money_held_uzs": 386986861, "honest_held": 41, "honest_money_held_uzs": 165213969},
- "model_and_second_look": {"alerts": 185, "fraud_held": 137, "fraud_money_held_uzs": 423406861, "honest_held": 48, "honest_money_held_uzs": 195213969},
+ "all_money_uzs": 2179201368870,
+ "fraud_rows": 233,
+ "fraud_money_uzs": 802221755,
+ "model": {
+  "alerts": 169,
+  "fraud_held": 132,
+  "fraud_money_held_uzs": 437936313,
+  "honest_held": 37,
+  "honest_money_held_uzs": 137674226
+ },
+ "model_and_second_look": {
+  "alerts": 207,
+  "fraud_held": 148,
+  "fraud_money_held_uzs": 511758290,
+  "honest_held": 59,
+  "honest_money_held_uzs": 211864226
+ },
  "by_type_with_second_look": {
-  "APP": {"rows": 63, "money_uzs": 119773837, "held_uzs": 70636909},
-  "ATO": {"rows": 49, "money_uzs": 104205259, "held_uzs": 100546293},
-  "MULE": {"rows": 35, "money_uzs": 45536924, "held_uzs": 37796924},
-  "STRUCTURING": {"rows": 29, "money_uzs": 229926735, "held_uzs": 214426735}
+  "APP": {
+   "rows": 73,
+   "money_uzs": 181649590,
+   "held_uzs": 43206095
+  },
+  "ATO": {
+   "rows": 82,
+   "money_uzs": 182515885,
+   "held_uzs": 149226749
+  },
+  "MULE": {
+   "rows": 31,
+   "money_uzs": 45927540,
+   "held_uzs": 25659942
+  },
+  "STRUCTURING": {
+   "rows": 47,
+   "money_uzs": 392128740,
+   "held_uzs": 293665504
+  }
  },
  "by_type_model": {
-  "APP": {"held": 35, "held_uzs": 57956909},
-  "ATO": {"held": 42, "held_uzs": 95146293},
-  "MULE": {"held": 21, "held_uzs": 35956924},
-  "STRUCTURING": {"held": 25, "held_uzs": 197926735}
+  "APP": {
+   "held": 22,
+   "held_uzs": 40946095
+  },
+  "ATO": {
+   "held": 62,
+   "held_uzs": 129734772
+  },
+  "MULE": {
+   "held": 19,
+   "held_uzs": 22589942
+  },
+  "STRUCTURING": {
+   "held": 29,
+   "held_uzs": 244665504
+  }
  },
- "rules_alone": {"alerts": 2379, "fraud_held": 25, "honest_held": 2354, "by_type": {
-  "APP": {"held": 7, "held_uzs": 25735936},
-  "ATO": {"held": 11, "held_uzs": 30038912},
-  "MULE": {"held": 1, "held_uzs": 2000000},
-  "STRUCTURING": {"held": 6, "held_uzs": 49300000}
- }},
- "victims_money_uzs": 269516020,
- "victims_money_held_uzs": {"rules_alone": 57774848, "model": 189060126, "model_and_second_look": 208980126},
- "analyst_wage": {"uzs_a_month": 16597867.4, "year": 2025, "hours_a_month": 176,
-  "source": "Statistics Agency, average monthly nominal accrued wages by type of economic activity, financial and insurance activities, https://siat.stat.uz/data/464/?lang=en"},
- "median_fraud_uzs": 1500000.0,
- "median_honest_uzs": 145657.5
+ "rules_alone": {
+  "alerts": 10680,
+  "fraud_held": 39,
+  "honest_held": 10641,
+  "by_type": {
+   "APP": {
+    "held": 12,
+    "held_uzs": 46345922
+   },
+   "ATO": {
+    "held": 15,
+    "held_uzs": 50424382
+   },
+   "MULE": {
+    "held": 1,
+    "held_uzs": 850000
+   },
+   "STRUCTURING": {
+    "held": 11,
+    "held_uzs": 94423079
+   }
+  }
+ },
+ "victims_money_uzs": 410093015,
+ "victims_money_held_uzs": {
+  "rules_alone": 97620304,
+  "model": 193270809,
+  "model_and_second_look": 218092786
+ },
+ "analyst_wage": {
+  "uzs_a_month": 16597867.4,
+  "year": 2025,
+  "hours_a_month": 176,
+  "source": "Statistics Agency, average monthly nominal accrued wages by type of economic activity, financial and insurance activities, https://siat.stat.uz/data/464/?lang=en"
+ },
+ "median_fraud_uzs": 2000000.0,
+ "median_honest_uzs": 1900000.0,
+ "second_look": {
+  "band_rows": 138,
+  "band_fraud_missed": 37,
+  "holds": 38,
+  "holds_fraud": 16,
+  "lowered_extra_fraud": 17
+ }
 }

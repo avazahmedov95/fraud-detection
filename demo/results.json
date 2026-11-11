@@ -3,25 +3,25 @@
   "own": {
     "key": "own",
     "second": {
-      "ru": "Вторая проверка TabPFN: полнота 69,9% → 77,8%, тревог 164 → 185. На 20 новых наборах данных в среднем: полнота 64,5% → 72,9%, точность 78,3% → 71,8%, F1 70,3% → 72,0%; лучше простого снижения порога на 17 наборах из 20, на 3 — вровень",
-      "en": "TabPFN's second look: recall 69.9% → 77.8%, alerts 164 → 185. Over 20 fresh datasets on average: recall 64.5% → 72.9%, precision 78.3% → 71.8%, F1 70.3% → 72.0%; better than simply lowering the cut-off on 17 datasets of 20, level on 3"
+      "ru": "Вторая проверка TabPFN: полнота 56,7% → 63,5%, тревог 169 → 207. На 20 новых наборах данных в среднем: полнота 59,9% → 66,8%, точность 74,4% → 66,7%, F1 66,0% → 66,3%; лучше простого снижения порога на 14 наборах из 20, на 2 — вровень, на 4 — хуже",
+      "en": "TabPFN's second look: recall 56.7% → 63.5%, alerts 169 → 207. Over 20 fresh datasets on average: recall 59.9% → 66.8%, precision 74.4% → 66.7%, F1 66.0% → 66.3%; better than simply lowering the cut-off on 14 datasets of 20, level on 2, worse on 4"
     },
     "quotes": [
       {
         "file": "ml/README.md",
-        "text": "**recall 69.9% -> 77.8% for alerts 164 -> 185**"
+        "text": "**recall 56.7% -> 63.5% for alerts 169 -> 207**"
       },
       {
         "file": "ml/README.md",
-        "text": "| the model alone | 64.5% ± 2.5 | 78.3% ± 3.6 | 70.3% ± 1.7 | 3,238 | 2,515 |"
+        "text": "| the model alone | 59.9% ± 2.3 | 74.4% ± 3.5 | 66.0% ± 1.4 | 2,963 | 2,179 |"
       },
       {
         "file": "ml/README.md",
-        "text": "| **the second look** | **72.9% ± 1.8** | 71.8% ± 3.5 | **72.0% ± 2.1** | 3,988 | **2,842** |"
+        "text": "| **the second look** | **66.8% ± 2.0** | 66.7% ± 4.0 | **66.3% ± 1.8** | 3,714 | **2,431** |"
       },
       {
         "file": "ml/README.md",
-        "text": "The second look beats a lowered cut-off on 17 of 20 datasets and ties on 3"
+        "text": "The second look beats a lowered cut-off on 14 of 20 datasets, ties on 2 and loses on"
       }
     ]
   },

@@ -43,12 +43,15 @@ REDIS_RETRY_AFTER_S = 5.0
 # --- Mirrored from the generator --------------------------------------------
 STRUCTURING_THRESHOLD = 10_000_000  # UZS, the sum structuring stays under
 LIMIT_DAILY = 100_000_000           # UZS, a bank limit
+# UZS over 30 days: 1,000 BRV, the Central Bank's amount for watching transfers (May 2026).
+LIMIT_MONTHLY = 412_000_000
 
 # --- Rule windows (seconds) -------------------------------------------------
 VELOCITY_WINDOW_S = 600
 STRUCTURING_WINDOW_S = 3600
 DISTINCT_PAYEE_WINDOW_S = 600
 DAILY_WINDOW_S = 86400
+MONTHLY_WINDOW_S = 30 * 86400
 RECENT_RETENTION_S = 86400          # per-sender history kept this long
 
 # --- Rule thresholds --------------------------------------------------------
@@ -91,6 +94,7 @@ W_IMPOSSIBLE_TRAVEL = 0.45          # reaches REVIEW alone at the CEP layer
 W_MULE_FAN_IN = 0.35
 W_AMOUNT_DEVIATION = 0.25
 W_DAILY_LIMIT = 0.30
+W_MONTHLY_LIMIT = 0.30
 
 # --- Decision ---------------------------------------------------------------
 # The rule score's cut-off with no model loaded, set on every capability; reduced
@@ -98,8 +102,9 @@ W_DAILY_LIMIT = 0.30
 REVIEW_THRESHOLD = 0.40
 SCALE_THRESHOLDS_BY_CAPABILITY = (
     os.getenv("SCALE_THRESHOLDS_BY_CAPABILITY", "1").lower() not in ("0", "false", "no"))
-# Always held, whatever the model says (AML, Regulation 3759).
-MANDATORY_REVIEW_RULES = ("STRUCTURING", "DAILY_LIMIT_BREACH")
+# Always held, whatever the model says (AML). The two limits only add to the rule
+# score: over a bank's limit the client confirms with a one-time code (Regulation 3759).
+MANDATORY_REVIEW_RULES = ("STRUCTURING",)
 
 # --- Latency (stream-processor/README.md, Speed) ----------------------------
 # Copies side by side, one Python worker and task slot each: one copy fell behind

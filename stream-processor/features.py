@@ -4,6 +4,7 @@ model is never served features it was not trained on. Pure."""
 import logging
 import math
 import datetime
+from collections import deque
 
 import config as C
 import geo as G
@@ -141,6 +142,9 @@ def extract(event: dict, state, now: float, receiver_state=None,
     earlier = [e[0] for e in ev if e[0] <= now]
     secs_since_last = (now - max(earlier)) if earlier else float(C.RECENT_RETENTION_S)
     daily_sum = sum(e[1] for e in past(C.DAILY_WINDOW_S)) + amount
+    # A state saved before the monthly limit has no `month`.
+    monthly_sum = sum(e[1] for e in getattr(state, "month", ())
+                      if 0 <= now - e[0] <= C.MONTHLY_WINDOW_S) + amount
 
     amount_to_mean = (amount / mean) if mean > 0 else float(C.NEW_PAYEE_AMOUNT_FACTOR + 1)
     amount_z = ((amount - mean) / std) if std > 0 else 0.0
@@ -234,6 +238,7 @@ def extract(event: dict, state, now: float, receiver_state=None,
         "daily_sum_ratio": daily_sum / C.LIMIT_DAILY,
         "hour": float(datetime.datetime.fromtimestamp(now, datetime.timezone.utc).hour),
         # Rule helpers, not model features:
+        "monthly_sum_ratio": monthly_sum / C.LIMIT_MONTHLY,
         "travel_kmh": travel_kmh,
         "travel_distance_km": travel_distance_km,
         "amount": amount,
@@ -315,6 +320,11 @@ def update_state(state, event: dict, now: float) -> None:
     state.events.append((now, amount, payee))
     while state.events and now - state.events[0][0] > C.RECENT_RETENTION_S:
         state.events.popleft()
+    if not hasattr(state, "month"):
+        state.month = deque()
+    state.month.append((now, amount))
+    while state.month and now - state.month[0][0] > C.MONTHLY_WINDOW_S:
+        state.month.popleft()
     region = event.get("sender_region", "")
     state.region_counts[region] += 1
     # Only a located event moves the origin of the next journey, and not back in time.

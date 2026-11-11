@@ -1,575 +1,490 @@
 {
- "_about": "16 October 2026, on fresh seeds 301-305 with today's code. 'sources': the system's recipe (five LightGBM fits on the first 64%, the F1-peak cut-off on the next 16%, the last 20% read once) with each capability's features left out (stream-processor/capabilities.py), or with a family link or a device new to the sender added; 'travel': IMPOSSIBLE_TRAVEL's holds on transfers labelled legitimate, against the legitimate moves between regions (two consecutive transfers of one card from two regions). 'test_transfer': APP frauds of the test part held [held, of], without and with a 10,000 UZS transfer from the victim to the same payee 10 minutes or a day before; 'main' is the main dataset with the served model, 'fresh' each seed with its own all-features model.",
+ "_about": "11 November 2026, on fresh seeds 301-305, the generator on real statistics (amounts, regions, households, trips; data-generator/config.py). 'sources': the system's recipe (five LightGBM fits on the first 64%, the F1-peak cut-off on the next 16%, the last 20% read once) with each capability's features left out (stream-processor/capabilities.py), or with a family link or a device new to the sender added; 'travel': IMPOSSIBLE_TRAVEL's holds on transfers labelled legitimate, against the legitimate moves between regions, and how many of those holds are a takeover the label calls normal; 'test_transfer': APP frauds of the test part held [held, of], without and with a 10,000 UZS transfer from the victim to the same payee 10 minutes or a day before; 'main' is the main dataset with the served model, 'fresh' each seed with its own all-features model.",
  "sources": {
   "301": {
    "all 28 features": {
-    "pr_auc": 0.7194,
-    "recall": 0.6134,
-    "precision": 0.8041,
-    "f1": 0.6959,
-    "alerts": 148,
-    "caught": 119,
-    "frauds": 194,
-    "cutoff": 0.1776
+    "pr_auc": 0.5701418244950575,
+    "recall": 0.5906432748538012,
+    "precision": 0.63125,
+    "f1": 0.6102719033232629,
+    "alerts": 160,
+    "caught": 101
    },
    "without the payee's fan-in (receiver_velocity)": {
-    "pr_auc": 0.7143,
-    "recall": 0.6031,
-    "precision": 0.8239,
-    "f1": 0.6964,
-    "alerts": 142,
-    "caught": 117,
-    "frauds": 194,
-    "cutoff": 0.2204
+    "pr_auc": 0.5578810840537168,
+    "recall": 0.6023391812865497,
+    "precision": 0.6204819277108434,
+    "f1": 0.6112759643916915,
+    "alerts": 166,
+    "caught": 103
    },
    "without counterparties over a day and a week (counterparty_history)": {
-    "pr_auc": 0.6201,
-    "recall": 0.5567,
-    "precision": 0.7297,
-    "f1": 0.6316,
-    "alerts": 148,
-    "caught": 108,
-    "frauds": 194,
-    "cutoff": 0.1597
+    "pr_auc": 0.5081843773884774,
+    "recall": 0.47368421052631576,
+    "precision": 0.7297297297297297,
+    "f1": 0.5744680851063829,
+    "alerts": 111,
+    "caught": 81
    },
    "without the memory of confirmed accounts (confirmed_cases)": {
-    "pr_auc": 0.6772,
-    "recall": 0.5619,
-    "precision": 0.7466,
-    "f1": 0.6412,
-    "alerts": 146,
-    "caught": 109,
-    "frauds": 194,
-    "cutoff": 0.1594
+    "pr_auc": 0.5346422098410178,
+    "recall": 0.5087719298245614,
+    "precision": 0.6214285714285714,
+    "f1": 0.5594855305466238,
+    "alerts": 140,
+    "caught": 87
    },
    "without all three: the payee's side": {
-    "pr_auc": 0.5165,
-    "recall": 0.4897,
-    "precision": 0.6333,
-    "f1": 0.5523,
-    "alerts": 150,
-    "caught": 95,
-    "frauds": 194,
-    "cutoff": 0.1298
+    "pr_auc": 0.42052254338520967,
+    "recall": 0.3333333333333333,
+    "precision": 0.7037037037037037,
+    "f1": 0.4523809523809524,
+    "alerts": 81,
+    "caught": 57
    },
    "without the app's session signals (session_telemetry)": {
-    "pr_auc": 0.7056,
-    "recall": 0.5722,
-    "precision": 0.8162,
-    "f1": 0.6727,
-    "alerts": 136,
-    "caught": 111,
-    "frauds": 194,
-    "cutoff": 0.2313
+    "pr_auc": 0.5574185934102643,
+    "recall": 0.5263157894736842,
+    "precision": 0.7086614173228346,
+    "f1": 0.6040268456375839,
+    "alerts": 127,
+    "caught": 90
    },
    "without the region (geo_telemetry)": {
-    "pr_auc": 0.7203,
-    "recall": 0.6392,
-    "precision": 0.7898,
-    "f1": 0.7066,
-    "alerts": 157,
-    "caught": 124,
-    "frauds": 194,
-    "cutoff": 0.161
+    "pr_auc": 0.5683222559324765,
+    "recall": 0.6140350877192983,
+    "precision": 0.6,
+    "f1": 0.6069364161849711,
+    "alerts": 175,
+    "caught": 105
    },
    "with a family link added": {
-    "pr_auc": 0.7252,
-    "recall": 0.6289,
-    "precision": 0.8026,
-    "f1": 0.7052,
-    "alerts": 152,
-    "caught": 122,
-    "frauds": 194,
-    "cutoff": 0.1707
+    "pr_auc": 0.5692093176471656,
+    "recall": 0.6257309941520468,
+    "precision": 0.5944444444444444,
+    "f1": 0.6096866096866096,
+    "alerts": 180,
+    "caught": 107
    },
    "with a device new to the sender added": {
-    "pr_auc": 0.7204,
-    "recall": 0.6443,
-    "precision": 0.7485,
-    "f1": 0.6925,
-    "alerts": 167,
-    "caught": 125,
-    "frauds": 194,
-    "cutoff": 0.1444
+    "pr_auc": 0.5721553105898171,
+    "recall": 0.6140350877192983,
+    "precision": 0.5898876404494382,
+    "f1": 0.6017191977077365,
+    "alerts": 178,
+    "caught": 105
    }
   },
   "302": {
    "all 28 features": {
-    "pr_auc": 0.7746,
-    "recall": 0.7089,
-    "precision": 0.7832,
-    "f1": 0.7442,
-    "alerts": 143,
-    "caught": 112,
-    "frauds": 158,
-    "cutoff": 0.1384
+    "pr_auc": 0.6448651712495194,
+    "recall": 0.5867346938775511,
+    "precision": 0.7232704402515723,
+    "f1": 0.647887323943662,
+    "alerts": 159,
+    "caught": 115
    },
    "without the payee's fan-in (receiver_velocity)": {
-    "pr_auc": 0.7711,
-    "recall": 0.7278,
-    "precision": 0.7188,
-    "f1": 0.7233,
-    "alerts": 160,
-    "caught": 115,
-    "frauds": 158,
-    "cutoff": 0.1177
+    "pr_auc": 0.6323971916972404,
+    "recall": 0.46938775510204084,
+    "precision": 0.8214285714285714,
+    "f1": 0.5974025974025974,
+    "alerts": 112,
+    "caught": 92
    },
    "without counterparties over a day and a week (counterparty_history)": {
-    "pr_auc": 0.6842,
-    "recall": 0.5759,
-    "precision": 0.7982,
-    "f1": 0.6691,
-    "alerts": 114,
-    "caught": 91,
-    "frauds": 158,
-    "cutoff": 0.2118
+    "pr_auc": 0.5868231113102448,
+    "recall": 0.45408163265306123,
+    "precision": 0.717741935483871,
+    "f1": 0.55625,
+    "alerts": 124,
+    "caught": 89
    },
    "without the memory of confirmed accounts (confirmed_cases)": {
-    "pr_auc": 0.7049,
-    "recall": 0.5823,
-    "precision": 0.7797,
-    "f1": 0.6667,
-    "alerts": 118,
-    "caught": 92,
-    "frauds": 158,
-    "cutoff": 0.1896
+    "pr_auc": 0.5949264554827788,
+    "recall": 0.47959183673469385,
+    "precision": 0.7768595041322314,
+    "f1": 0.5930599369085174,
+    "alerts": 121,
+    "caught": 94
    },
    "without all three: the payee's side": {
-    "pr_auc": 0.5834,
-    "recall": 0.4304,
-    "precision": 0.8395,
-    "f1": 0.569,
-    "alerts": 81,
-    "caught": 68,
-    "frauds": 158,
-    "cutoff": 0.3349
+    "pr_auc": 0.46952466981843244,
+    "recall": 0.3673469387755102,
+    "precision": 0.6605504587155964,
+    "f1": 0.4721311475409837,
+    "alerts": 109,
+    "caught": 72
    },
    "without the app's session signals (session_telemetry)": {
-    "pr_auc": 0.7479,
-    "recall": 0.6013,
-    "precision": 0.8559,
-    "f1": 0.7063,
-    "alerts": 111,
-    "caught": 95,
-    "frauds": 158,
-    "cutoff": 0.2573
+    "pr_auc": 0.6340812309589211,
+    "recall": 0.5867346938775511,
+    "precision": 0.756578947368421,
+    "f1": 0.6609195402298851,
+    "alerts": 152,
+    "caught": 115
    },
    "without the region (geo_telemetry)": {
-    "pr_auc": 0.7717,
-    "recall": 0.7025,
-    "precision": 0.7551,
-    "f1": 0.7279,
-    "alerts": 147,
-    "caught": 111,
-    "frauds": 158,
-    "cutoff": 0.1365
+    "pr_auc": 0.6441037650892137,
+    "recall": 0.6071428571428571,
+    "precision": 0.7,
+    "f1": 0.6502732240437158,
+    "alerts": 170,
+    "caught": 119
    },
    "with a family link added": {
-    "pr_auc": 0.7934,
-    "recall": 0.7215,
-    "precision": 0.7808,
-    "f1": 0.75,
-    "alerts": 146,
-    "caught": 114,
-    "frauds": 158,
-    "cutoff": 0.1477
+    "pr_auc": 0.6568120791925721,
+    "recall": 0.5510204081632653,
+    "precision": 0.782608695652174,
+    "f1": 0.6467065868263473,
+    "alerts": 138,
+    "caught": 108
    },
    "with a device new to the sender added": {
-    "pr_auc": 0.7726,
-    "recall": 0.7152,
-    "precision": 0.7793,
-    "f1": 0.7459,
-    "alerts": 145,
-    "caught": 113,
-    "frauds": 158,
-    "cutoff": 0.1361
+    "pr_auc": 0.6483229256611746,
+    "recall": 0.5918367346938775,
+    "precision": 0.725,
+    "f1": 0.6516853932584269,
+    "alerts": 160,
+    "caught": 116
    }
   },
   "303": {
    "all 28 features": {
-    "pr_auc": 0.8228,
-    "recall": 0.7692,
-    "precision": 0.7447,
-    "f1": 0.7568,
-    "alerts": 188,
-    "caught": 140,
-    "frauds": 182,
-    "cutoff": 0.1202
+    "pr_auc": 0.6768773273518061,
+    "recall": 0.5480769230769231,
+    "precision": 0.7862068965517242,
+    "f1": 0.6458923512747876,
+    "alerts": 145,
+    "caught": 114
    },
    "without the payee's fan-in (receiver_velocity)": {
-    "pr_auc": 0.8079,
-    "recall": 0.7418,
-    "precision": 0.7895,
-    "f1": 0.7649,
-    "alerts": 171,
-    "caught": 135,
-    "frauds": 182,
-    "cutoff": 0.1328
+    "pr_auc": 0.6664368988686152,
+    "recall": 0.6057692307692307,
+    "precision": 0.6810810810810811,
+    "f1": 0.6412213740458016,
+    "alerts": 185,
+    "caught": 126
    },
    "without counterparties over a day and a week (counterparty_history)": {
-    "pr_auc": 0.7562,
-    "recall": 0.6593,
-    "precision": 0.75,
-    "f1": 0.7018,
-    "alerts": 160,
-    "caught": 120,
-    "frauds": 182,
-    "cutoff": 0.1482
+    "pr_auc": 0.5599382281047542,
+    "recall": 0.44711538461538464,
+    "precision": 0.7380952380952381,
+    "f1": 0.5568862275449102,
+    "alerts": 126,
+    "caught": 93
    },
    "without the memory of confirmed accounts (confirmed_cases)": {
-    "pr_auc": 0.7472,
-    "recall": 0.6538,
-    "precision": 0.7,
-    "f1": 0.6761,
-    "alerts": 170,
-    "caught": 119,
-    "frauds": 182,
-    "cutoff": 0.1292
+    "pr_auc": 0.6031814533636808,
+    "recall": 0.5048076923076923,
+    "precision": 0.7191780821917808,
+    "f1": 0.5932203389830508,
+    "alerts": 146,
+    "caught": 105
    },
    "without all three: the payee's side": {
-    "pr_auc": 0.5936,
-    "recall": 0.4286,
-    "precision": 0.8211,
-    "f1": 0.5632,
-    "alerts": 95,
-    "caught": 78,
-    "frauds": 182,
-    "cutoff": 0.2632
+    "pr_auc": 0.4067887259417066,
+    "recall": 0.30288461538461536,
+    "precision": 0.7078651685393258,
+    "f1": 0.42424242424242414,
+    "alerts": 89,
+    "caught": 63
    },
    "without the app's session signals (session_telemetry)": {
-    "pr_auc": 0.8067,
-    "recall": 0.7143,
-    "precision": 0.7784,
-    "f1": 0.745,
-    "alerts": 167,
-    "caught": 130,
-    "frauds": 182,
-    "cutoff": 0.1579
+    "pr_auc": 0.6576360269644875,
+    "recall": 0.5625,
+    "precision": 0.6610169491525424,
+    "f1": 0.6077922077922078,
+    "alerts": 177,
+    "caught": 117
    },
    "without the region (geo_telemetry)": {
-    "pr_auc": 0.8234,
-    "recall": 0.7473,
-    "precision": 0.7861,
-    "f1": 0.7662,
-    "alerts": 173,
-    "caught": 136,
-    "frauds": 182,
-    "cutoff": 0.1382
+    "pr_auc": 0.6702503973742385,
+    "recall": 0.5769230769230769,
+    "precision": 0.7228915662650602,
+    "f1": 0.6417112299465241,
+    "alerts": 166,
+    "caught": 120
    },
    "with a family link added": {
-    "pr_auc": 0.8225,
-    "recall": 0.7363,
-    "precision": 0.7929,
-    "f1": 0.7635,
-    "alerts": 169,
-    "caught": 134,
-    "frauds": 182,
-    "cutoff": 0.1491
+    "pr_auc": 0.6791697548600776,
+    "recall": 0.6201923076923077,
+    "precision": 0.6935483870967742,
+    "f1": 0.6548223350253807,
+    "alerts": 186,
+    "caught": 129
    },
    "with a device new to the sender added": {
-    "pr_auc": 0.8238,
-    "recall": 0.7473,
-    "precision": 0.7771,
-    "f1": 0.7619,
-    "alerts": 175,
-    "caught": 136,
-    "frauds": 182,
-    "cutoff": 0.1361
+    "pr_auc": 0.6774396465571416,
+    "recall": 0.5817307692307693,
+    "precision": 0.7202380952380952,
+    "f1": 0.6436170212765958,
+    "alerts": 168,
+    "caught": 121
    }
   },
   "304": {
    "all 28 features": {
-    "pr_auc": 0.8034,
-    "recall": 0.6965,
-    "precision": 0.8046,
-    "f1": 0.7467,
-    "alerts": 174,
-    "caught": 140,
-    "frauds": 201,
-    "cutoff": 0.2243
+    "pr_auc": 0.7602747568332593,
+    "recall": 0.7201834862385321,
+    "precision": 0.7235023041474654,
+    "f1": 0.7218390804597701,
+    "alerts": 217,
+    "caught": 157
    },
    "without the payee's fan-in (receiver_velocity)": {
-    "pr_auc": 0.7921,
-    "recall": 0.6318,
-    "precision": 0.8699,
-    "f1": 0.732,
-    "alerts": 146,
-    "caught": 127,
-    "frauds": 201,
-    "cutoff": 0.3445
+    "pr_auc": 0.744173564289989,
+    "recall": 0.6513761467889908,
+    "precision": 0.7845303867403315,
+    "f1": 0.711779448621554,
+    "alerts": 181,
+    "caught": 142
    },
    "without counterparties over a day and a week (counterparty_history)": {
-    "pr_auc": 0.7312,
-    "recall": 0.6119,
-    "precision": 0.8146,
-    "f1": 0.6989,
-    "alerts": 151,
-    "caught": 123,
-    "frauds": 201,
-    "cutoff": 0.2729
+    "pr_auc": 0.7068039575231364,
+    "recall": 0.6788990825688074,
+    "precision": 0.6636771300448431,
+    "f1": 0.671201814058957,
+    "alerts": 223,
+    "caught": 148
    },
    "without the memory of confirmed accounts (confirmed_cases)": {
-    "pr_auc": 0.757,
-    "recall": 0.592,
-    "precision": 0.8207,
-    "f1": 0.6879,
-    "alerts": 145,
-    "caught": 119,
-    "frauds": 201,
-    "cutoff": 0.2755
+    "pr_auc": 0.7128091148940701,
+    "recall": 0.6651376146788991,
+    "precision": 0.6682027649769585,
+    "f1": 0.6666666666666666,
+    "alerts": 217,
+    "caught": 145
    },
    "without all three: the payee's side": {
-    "pr_auc": 0.6225,
-    "recall": 0.4925,
-    "precision": 0.792,
-    "f1": 0.6074,
-    "alerts": 125,
-    "caught": 99,
-    "frauds": 201,
-    "cutoff": 0.2921
+    "pr_auc": 0.5964867232540372,
+    "recall": 0.5596330275229358,
+    "precision": 0.61,
+    "f1": 0.583732057416268,
+    "alerts": 200,
+    "caught": 122
    },
    "without the app's session signals (session_telemetry)": {
-    "pr_auc": 0.7868,
-    "recall": 0.6965,
-    "precision": 0.8046,
-    "f1": 0.7467,
-    "alerts": 174,
-    "caught": 140,
-    "frauds": 201,
-    "cutoff": 0.2253
+    "pr_auc": 0.7476428833318991,
+    "recall": 0.6605504587155964,
+    "precision": 0.8,
+    "f1": 0.7236180904522613,
+    "alerts": 180,
+    "caught": 144
    },
    "without the region (geo_telemetry)": {
-    "pr_auc": 0.7976,
-    "recall": 0.6418,
-    "precision": 0.8716,
-    "f1": 0.7393,
-    "alerts": 148,
-    "caught": 129,
-    "frauds": 201,
-    "cutoff": 0.3064
+    "pr_auc": 0.758861305635472,
+    "recall": 0.7110091743119266,
+    "precision": 0.7345971563981043,
+    "f1": 0.7226107226107226,
+    "alerts": 211,
+    "caught": 155
    },
    "with a family link added": {
-    "pr_auc": 0.8166,
-    "recall": 0.6517,
-    "precision": 0.8912,
-    "f1": 0.7529,
-    "alerts": 147,
-    "caught": 131,
-    "frauds": 201,
-    "cutoff": 0.3199
+    "pr_auc": 0.7672781703686596,
+    "recall": 0.7385321100917431,
+    "precision": 0.6216216216216216,
+    "f1": 0.6750524109014675,
+    "alerts": 259,
+    "caught": 161
    },
    "with a device new to the sender added": {
-    "pr_auc": 0.8002,
-    "recall": 0.6468,
-    "precision": 0.8844,
-    "f1": 0.7471,
-    "alerts": 147,
-    "caught": 130,
-    "frauds": 201,
-    "cutoff": 0.3234
+    "pr_auc": 0.7596169015290537,
+    "recall": 0.7201834862385321,
+    "precision": 0.7008928571428571,
+    "f1": 0.7104072398190044,
+    "alerts": 224,
+    "caught": 157
    }
   },
   "305": {
    "all 28 features": {
-    "pr_auc": 0.6187,
-    "recall": 0.5634,
-    "precision": 0.7453,
-    "f1": 0.6417,
-    "alerts": 161,
-    "caught": 120,
-    "frauds": 213,
-    "cutoff": 0.2241
+    "pr_auc": 0.6722204920566176,
+    "recall": 0.6387096774193548,
+    "precision": 0.5755813953488372,
+    "f1": 0.6055045871559632,
+    "alerts": 172,
+    "caught": 99
    },
    "without the payee's fan-in (receiver_velocity)": {
-    "pr_auc": 0.5991,
-    "recall": 0.4742,
-    "precision": 0.7537,
-    "f1": 0.5821,
-    "alerts": 134,
-    "caught": 101,
-    "frauds": 213,
-    "cutoff": 0.3259
+    "pr_auc": 0.6753413766711587,
+    "recall": 0.6774193548387096,
+    "precision": 0.525,
+    "f1": 0.5915492957746479,
+    "alerts": 200,
+    "caught": 105
    },
    "without counterparties over a day and a week (counterparty_history)": {
-    "pr_auc": 0.5306,
-    "recall": 0.4601,
-    "precision": 0.6323,
-    "f1": 0.5326,
-    "alerts": 155,
-    "caught": 98,
-    "frauds": 213,
-    "cutoff": 0.1903
+    "pr_auc": 0.5900747016683029,
+    "recall": 0.5806451612903226,
+    "precision": 0.5263157894736842,
+    "f1": 0.5521472392638037,
+    "alerts": 171,
+    "caught": 90
    },
    "without the memory of confirmed accounts (confirmed_cases)": {
-    "pr_auc": 0.5935,
-    "recall": 0.5493,
-    "precision": 0.75,
-    "f1": 0.6341,
-    "alerts": 156,
-    "caught": 117,
-    "frauds": 213,
-    "cutoff": 0.2099
+    "pr_auc": 0.6303844809748961,
+    "recall": 0.6193548387096774,
+    "precision": 0.5853658536585366,
+    "f1": 0.6018808777429467,
+    "alerts": 164,
+    "caught": 96
    },
    "without all three: the payee's side": {
-    "pr_auc": 0.4585,
-    "recall": 0.4038,
-    "precision": 0.6232,
-    "f1": 0.49,
-    "alerts": 138,
-    "caught": 86,
-    "frauds": 213,
-    "cutoff": 0.1549
+    "pr_auc": 0.5231861133431843,
+    "recall": 0.47096774193548385,
+    "precision": 0.5748031496062992,
+    "f1": 0.5177304964539007,
+    "alerts": 127,
+    "caught": 73
    },
    "without the app's session signals (session_telemetry)": {
-    "pr_auc": 0.5955,
-    "recall": 0.6103,
-    "precision": 0.6468,
-    "f1": 0.628,
-    "alerts": 201,
-    "caught": 130,
-    "frauds": 213,
-    "cutoff": 0.1166
+    "pr_auc": 0.6472592759439416,
+    "recall": 0.6064516129032258,
+    "precision": 0.6394557823129252,
+    "f1": 0.6225165562913908,
+    "alerts": 147,
+    "caught": 94
    },
    "without the region (geo_telemetry)": {
-    "pr_auc": 0.6098,
-    "recall": 0.6056,
-    "precision": 0.7127,
-    "f1": 0.6548,
-    "alerts": 181,
-    "caught": 129,
-    "frauds": 213,
-    "cutoff": 0.1734
+    "pr_auc": 0.6741207444573625,
+    "recall": 0.6580645161290323,
+    "precision": 0.5284974093264249,
+    "f1": 0.5862068965517242,
+    "alerts": 193,
+    "caught": 102
    },
    "with a family link added": {
-    "pr_auc": 0.6253,
-    "recall": 0.6479,
-    "precision": 0.6798,
-    "f1": 0.6635,
-    "alerts": 203,
-    "caught": 138,
-    "frauds": 213,
-    "cutoff": 0.1139
+    "pr_auc": 0.6839205838165932,
+    "recall": 0.6451612903225806,
+    "precision": 0.6369426751592356,
+    "f1": 0.641025641025641,
+    "alerts": 157,
+    "caught": 100
    },
    "with a device new to the sender added": {
-    "pr_auc": 0.6196,
-    "recall": 0.5822,
-    "precision": 0.7337,
-    "f1": 0.6492,
-    "alerts": 169,
-    "caught": 124,
-    "frauds": 213,
-    "cutoff": 0.1866
+    "pr_auc": 0.6712501320480951,
+    "recall": 0.6709677419354839,
+    "precision": 0.5252525252525253,
+    "f1": 0.5892351274787536,
+    "alerts": 198,
+    "caught": 104
    }
   }
  },
  "travel": {
   "301": {
-   "false_alarms": 2,
-   "legit_moves": 7885
+   "false_alarms": 1,
+   "legit_moves": 9593,
+   "hidden_takeovers": 1
   },
   "302": {
-   "false_alarms": 0,
-   "legit_moves": 7657
+   "false_alarms": 1,
+   "legit_moves": 9539,
+   "hidden_takeovers": 1
   },
   "303": {
-   "false_alarms": 0,
-   "legit_moves": 7756
+   "false_alarms": 3,
+   "legit_moves": 9522,
+   "hidden_takeovers": 0
   },
   "304": {
-   "false_alarms": 2,
-   "legit_moves": 7926
+   "false_alarms": 3,
+   "legit_moves": 9623,
+   "hidden_takeovers": 3
   },
   "305": {
-   "false_alarms": 3,
-   "legit_moves": 7742
+   "false_alarms": 5,
+   "legit_moves": 9527,
+   "hidden_takeovers": 3
   }
  },
  "test_transfer": {
-  "main": {
-   "no test transfer": [
-    35,
-    63
-   ],
-   "10 minutes before": [
-    1,
-    63
-   ],
-   "a day before": [
-    1,
-    63
-   ]
-  },
   "fresh": {
    "301": {
     "no test transfer": [
-     33,
-     69
+     21,
+     58
     ],
     "10 minutes before": [
      0,
-     69
+     58
     ],
     "a day before": [
      0,
-     69
+     58
     ]
    },
    "302": {
     "no test transfer": [
-     29,
-     57
+     30,
+     67
     ],
     "10 minutes before": [
-     8,
-     57
+     0,
+     67
     ],
     "a day before": [
-     10,
-     57
+     0,
+     67
     ]
    },
    "303": {
     "no test transfer": [
-     43,
-     64
+     30,
+     67
     ],
     "10 minutes before": [
-     12,
-     64
+     0,
+     67
     ],
     "a day before": [
-     17,
-     64
+     0,
+     67
     ]
    },
    "304": {
     "no test transfer": [
-     30,
-     54
+     32,
+     60
     ],
     "10 minutes before": [
-     13,
-     54
+     2,
+     60
     ],
     "a day before": [
-     15,
-     54
+     4,
+     60
     ]
    },
    "305": {
     "no test transfer": [
-     30,
-     68
+     29,
+     61
     ],
     "10 minutes before": [
-     2,
-     68
+     1,
+     61
     ],
     "a day before": [
-     9,
-     68
+     0,
+     61
     ]
    }
+  },
+  "main": {
+   "no test transfer": [
+    22,
+    73
+   ],
+   "10 minutes before": [
+    0,
+    73
+   ],
+   "a day before": [
+    0,
+    73
+   ]
   }
  }
 }

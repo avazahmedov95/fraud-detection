@@ -1,8 +1,8 @@
 {
-  "review": 0.18033190911322167,
+  "review": 0.2723755443534573,
   "chosen_on": {
     "rows": 80000,
-    "fraud": 171
+    "fraud": 144
   },
   "committee": 5
 }
