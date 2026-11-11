@@ -136,7 +136,7 @@ On 10-11 November the generator moved from our own figures to official ones
 transfers in 2025 (46.1% under 1 million UZS; Central Bank of Uzbekistan, Telegram,
 20 February 2026, t.me/centralbankuzbekistan/12821), the regions by population on 1
 January 2026, households of 1 to 8, and 22% of people travelling in a month
-(Statistics Agency). Every figure in this file was measured again on it, except speed.
+(Statistics Agency). Every figure in this file was measured again on it.
 
 The amounts changed the results most. On 10 November, before the rest changed, the
 system's recipe ran on our old amounts (about 133,000 UZS in the middle) and on the
@@ -270,21 +270,29 @@ middle 20%:
 
 ## Speed
 
-From a transfer's arrival to the decision, in milliseconds, on mains power, 15
-October. The target is 300 ms. Three repeats at each rate:
+From a transfer's arrival to the decision, in milliseconds, on mains power, 12
+November. The target is 300 ms. Three repeats at each rate, each from a fresh job:
 
 | transfers a second | mean | p99 |
 |---|---|---|
-| 10 | 26-31 | 46-50 |
-| 50 | 27-34 | 58-71 |
-| 100 | 42-43 | 86-90 |
-| 150 | 51-80 | 112, 141, 425 |
-| 200 | 62-79 | 143-255 |
+| 10 | 26-37 | 30-49 |
+| 50 | 46-56 | 79-94 |
+| 100 | 58-65 | 114-128 |
+| 150 | 105-108 | 324-339 |
+| 200 | 229-311 | 662-1,125 |
 
-The job's own work is about 3 ms a transfer and the model 0.4 ms of it; the rest is
-the wait between Kafka and Python. One repeat at 150 a second reached 425 ms: for 4
-seconds two saves of the job's state took 200 and 370 ms instead of about 20. To
-find the cause we ran the job in four versions, three repeats each:
+The target holds up to 100 transfers a second. At 10 a second the job's own work is
+3.6 ms a transfer and the model 0.4 ms of it; the rest is the wait between Kafka and
+Python, which grows with the rate. On 15 October the same laptop held the target up
+to 200 a second (p99 86-90 ms at 100, 143-255 at 200). The job as it was before the
+30-day limit, run on 12 November on the next rows of the same data, was no faster
+(p99 238 ms at 100, 326 at 150, 2,664 at 200). So the limit costs nothing measurable,
+and the difference lies in the laptop's state: its power mode was Balanced, and
+October's was not recorded.
+
+On 15 October one repeat at 150 a second reached 425 ms: for 4 seconds two saves of
+the job's state took 200 and 370 ms instead of about 20. To find the cause we ran
+the job in four versions, three repeats each:
 
 | version of the job | p99, 150 a second | p99, 200 a second | saves over 150 ms | rules and memory, ms |
 |---|---|---|---|---|
@@ -296,10 +304,7 @@ find the cause we ran the job in four versions, three repeats each:
 The state's size was not the cause (11 MB in all four). Saves waited until all three
 copies of the job reached them, and a busy copy delays that; unaligned saves do not
 wait. Flink's state TTL cost 2-3 ms a transfer; a timer per sender, moved at most
-once a day, costs nothing measurable. The job runs the last version: 99 of 100
-decisions under 300 ms at 150 and at 200 transfers a second in all three repeats.
-The first table was taken with the first version; the two changes matter only under
-load.
+once a day, costs nothing measurable. The job runs the last version.
 
 ## Notes
 
@@ -326,7 +331,8 @@ load.
   it.
 - `raw/ibm_memory.json`: the memory on IBM AML, each run.
 - `raw/ibm_as_published.json`: IBM AML scored as its paper does, each run.
-- `raw/speed_repeats.json`: every speed repeat and the four versions of the job.
+- `raw/speed_repeats.json`: every speed repeat of 12 November and 15 October, the job
+  before the 30-day limit, and the four versions of the job.
 - `raw/sources_and_test_transfer.json`: each data source left out, and the test
   transfer, on each dataset.
 - `raw/amounts_cbu.json`: our old amounts and the Central Bank-sized ones, on each

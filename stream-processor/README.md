@@ -52,12 +52,12 @@ seen, and the confirmed accounts as none.
 
 Three copies of the job run side by side (`JOB_PARALLELISM`), each handing Python a
 bundle at least every 20 ms (`PY_BUNDLE_TIME_MS`). State saves are unaligned, so no
-copy waits for the others, and a silent sender is forgotten by a daily timer. On 15
-October, on mains
-power, 99 of 100 decisions stayed under the 300 ms target at 150 and at 200
-transfers a second in three repeats each (p99 128-173 and 155-268 ms). The job's own
-work is about 3 ms a transfer; the rest is the wait between Kafka and Python
-(`thesis/results.md`, Speed).
+copy waits for the others, and a silent sender is forgotten by a daily timer. On 12
+November, on mains power, 99 of 100 decisions stayed under the 300 ms target up to
+100 transfers a second in three repeats (p99 114-128 ms); at 150 a second p99 was
+324-339 ms. On 15 October the same job on the same laptop kept the target at 200 (p99
+155-268 ms). The job's own work is about 4 ms a transfer; the rest is the wait
+between Kafka and Python (`thesis/results.md`, Speed).
 
 ## Run
 

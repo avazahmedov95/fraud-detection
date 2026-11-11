@@ -109,7 +109,7 @@
       <bpmn:outgoing>F_to_rules</bpmn:outgoing>
       <bpmn:outgoing>F_to_model</bpmn:outgoing>
     </bpmn:parallelGateway>
-    <bpmn:businessRuleTask id="Rules" name="Run the 10 rules; name the alert type&#10;[Python in Flink]">
+    <bpmn:businessRuleTask id="Rules" name="Run the 11 rules; name the alert type&#10;[Python in Flink]">
       <bpmn:incoming>F_to_rules</bpmn:incoming>
       <bpmn:outgoing>F_rules</bpmn:outgoing>
     </bpmn:businessRuleTask>

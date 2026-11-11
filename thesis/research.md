@@ -71,10 +71,10 @@ neutral. The whole system runs on Apache Flink.
    grew. Retraining on people's decisions catches 1.8 times as many frauds of a new
    scheme (`results.md`).
 5. **Time is lost in waiting, not in the model.** The model takes 0.4 ms and the
-   job's own work about 3 ms. The rest of each decision is the transfer waiting
+   job's own work about 4 ms. The rest of each decision is the transfer waiting
    between Kafka and Python. Three copies of the job, a 20 ms hand-off and state
    saves that do not wait for all copies keep 99 of 100 decisions under 300 ms up to
-   200 transfers a second.
+   100 transfers a second (200 on 15 October: the same job, a faster laptop).
 6. **The most dangerous failures are silent.** We found 22 failures where the
    system kept running and every check looked fine, while part of the job had
    stopped. For example, the model file was not found and the job quietly scored
