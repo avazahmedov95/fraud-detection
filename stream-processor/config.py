@@ -43,7 +43,7 @@ REDIS_RETRY_AFTER_S = 5.0
 # --- Mirrored from the generator --------------------------------------------
 STRUCTURING_THRESHOLD = 10_000_000  # UZS, the sum structuring stays under
 LIMIT_DAILY = 100_000_000           # UZS, a bank limit
-# UZS over 30 days: 1,000 BRV, the Central Bank's amount for watching transfers (May 2026).
+# UZS over 30 days: 1,000 BCV, the Central Bank's amount for watching transfers (May 2026).
 LIMIT_MONTHLY = 412_000_000
 
 # --- Rule windows (seconds) -------------------------------------------------

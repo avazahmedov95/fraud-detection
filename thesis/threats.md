@@ -78,7 +78,7 @@ that knows the person behind every card would close this gap.
 The Central Bank's anti-money-laundering rules (reg. 2886, item 49, as changed on
 3 March 2023) call card transfers suspicious by counts over up to 30 days:
 
-- 500 BRV or more received on one card from one or several cards;
+- 500 BCV or more received on one card from one or several cards;
 - one card paying, or paid by, five or more foreign cards or wallets.
 
 Item 55 adds 20 or more cards on one account as a sign of a high-risk client.

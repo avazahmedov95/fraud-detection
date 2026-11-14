@@ -358,7 +358,7 @@ en: {
     AMOUNT_DEVIATION: "An amount more than {AMOUNT_DEVIATION_SIGMA} standard deviations from the sender's usual, with at least {AMOUNT_DEVIATION_MIN_HISTORY} earlier transfers.",
     COACHED_SESSION: "A call is in progress while the person confirms, and they take more than {COACHED_SESSION_Z} standard deviations longer than usual — someone seems to be guiding them by phone.",
     DAILY_LIMIT_BREACH: "The day's transfers passed the {LIMIT_DAILY} UZS daily limit.",
-    MONTHLY_LIMIT_BREACH: "The 30 days' transfers passed {LIMIT_MONTHLY} UZS (1,000 BRV: from this sum the Central Bank watches transfers).",
+    MONTHLY_LIMIT_BREACH: "The 30 days' transfers passed {LIMIT_MONTHLY} UZS (1,000 BCV: from this sum the Central Bank watches transfers).",
     MULE_FAN_IN: "{MULE_FAN_IN_MIN_SENDERS} or more different people paid one account within an hour."
   }
 }};

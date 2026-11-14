@@ -90,7 +90,7 @@ The system never blocks a transfer by itself. A person does.
 | DISTINCT_PAYEE_BURST | more than 5 different payees in 10 minutes |
 | STRUCTURING | 3 or more transfers in an hour just under the 10,000,000 UZS threshold |
 | DAILY_LIMIT_BREACH | more than 100,000,000 UZS in a day |
-| MONTHLY_LIMIT_BREACH | more than 412,000,000 UZS in 30 days (1,000 BRV, from which the Central Bank watches transfers) |
+| MONTHLY_LIMIT_BREACH | more than 412,000,000 UZS in 30 days (1,000 BCV, from which the Central Bank watches transfers) |
 | AMOUNT_DEVIATION | an amount far above the sender's usual (more than 4 standard deviations) |
 | GEO_ANOMALY | a transfer from a region other than the sender's usual one |
 | IMPOSSIBLE_TRAVEL | the sender would have to travel faster than 900 km/h between regions |
