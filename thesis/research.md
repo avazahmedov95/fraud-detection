@@ -56,7 +56,7 @@ neutral. The whole system runs on Apache Flink.
    person could not have reached in time, and held 13 of 47,804 legitimate moves
    between regions (`results.md`).
 2. **Money flowing into a mule is invisible from the sender's side.** The stream is
-   split by sender, so each sender sees one ordinary transfer; 81% of mule transfers
+   split by sender, so each sender sees one ordinary transfer; 79% of mule transfers
    are of this kind. So the payee's side is kept in Redis. Counting, over the last
    day, the payee's payers who are new to it and the sender's first-time payees
    raised F1 by 1.3 points, on 16 of 20 generated datasets (`results.md`).

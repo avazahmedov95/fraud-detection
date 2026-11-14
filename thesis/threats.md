@@ -69,7 +69,7 @@ things, and a report should give both.
 ## The payee gap
 
 A sending bank sees only the number of the receiving card. It knows the person
-behind it only for its own clients: 6.85% of transfers. So a mule with several
+behind it only for its own clients: 7.2% of transfers. So a mule with several
 cards looks like several payees to us, at no cost to the mule. A national platform
 that knows the person behind every card would close this gap.
 
