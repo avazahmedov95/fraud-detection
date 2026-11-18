@@ -291,7 +291,7 @@ ru: {
   pick: "Нажмите перевод в списке или дело в очереди, чтобы увидеть, как система решила.",
   part_model: "Модель", part_rules: "Жёсткие правила", risk: "риск",
   cut_note: "Чёрная черта — уровень тревоги {cut}. Правее неё перевод задерживается до решения аналитика.",
-  rules_fired: "сработало {n} из 10",
+  rules_fired: "сработало {n} из {all}",
   note_must: "Это правило требует регулятор. Оно само задерживает перевод, что бы ни сказала модель.",
   note_named: "Эти правила не решают. Они дают тревоге название: {type}.",
   note_reasons: "Эти правила не решают. Аналитик видит их как причины.",
@@ -404,7 +404,7 @@ en: {
   pick: "Click a transfer in the list or a case in the queue to see how the system judged it.",
   part_model: "Model", part_rules: "Hard rules", risk: "risk",
   cut_note: "The black line is the alert level, {cut}. Past it, the transfer is held until an analyst decides.",
-  rules_fired: "{n} of 10 fired",
+  rules_fired: "{n} of {all} fired",
   note_must: "The regulator requires this rule. It holds the transfer by itself, whatever the model says.",
   note_named: "These rules do not decide. They give the alert its name: {type}.",
   note_reasons: "These rules do not decide. The analyst sees them as reasons.",
@@ -738,7 +738,7 @@ function renderDetail() {
       ${x.second_score == null ? `<p class="small-note">${t("note_unscored")}</p>` : ""}
     </div>` : ""}
     <div class="part">
-      <div class="part-h"><span>${t("part_rules")}</span><b>${fill(t("rules_fired"), {n: rules.length})}</b></div>
+      <div class="part-h"><span>${t("part_rules")}</span><b>${fill(t("rules_fired"), {n: rules.length, all: Object.keys(t("rules")).length})}</b></div>
       ${rules.length ? `<div class="rules">${rules.map(r => `<span class="rule ${MUST.has(r) ? "must" : ""}" title="${esc(r)}">${esc(t("rules")[r] || r)}</span>`).join("")}</div>` : ""}
       ${rnote ? `<p class="small-note">${rnote}</p>` : ""}
     </div>
