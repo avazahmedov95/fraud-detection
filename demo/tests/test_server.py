@@ -317,6 +317,17 @@ def test_a_filtered_stream_counts_only_what_passes():
     assert out["total"] == 10 and all(r["decision"] == "REVIEW" for r in out["rows"])
 
 
+def test_a_filter_still_finds_a_hold_the_last_400_decisions_have_pushed_out():
+    decisions = S.Decisions()
+    decisions.add({"transaction_id": "held", "decision": "REVIEW"})
+    for i in range(500):
+        decisions.add({"transaction_id": f"t{i}", "decision": "ALLOW"})
+    app = SimpleNamespace(decisions=decisions, runs={}, _why=lambda rec: None)
+    assert "held" not in [r["id"] for r in S.App.stream(app, limit=400)["rows"]]
+    out = S.App.stream(app, flt={"decision": "REVIEW"}, limit=S.PAGE)
+    assert [r["id"] for r in out["rows"]] == ["held"] and out["total"] == 1
+
+
 def test_a_page_size_stays_within_what_the_server_keeps():
     assert S._limit({"limit": ["40"]}) == 40
     assert S._limit({"limit": ["100000"]}) == 400

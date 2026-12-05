@@ -45,6 +45,7 @@ EPISODE_HOURS = 6       # how far around the picked row the episode's rows are s
 KINDS = ("NORMAL", "APP", "ATO", "MULE", "STRUCTURING")
 LIVE_WINDOW = 1000      # how many of the latest decisions the time figures cover
 PAGE = 20               # rows the stream and the queue show before "show more"
+FILTER_WINDOW = 10_000  # latest decisions a stream filter searches: ~3 min at the demo's speed
 REPLAY_PREFIX = "replay-"   # an episode's ids: ml/retrain.py leaves them out
 
 KAFKA = os.getenv("KAFKA_BOOTSTRAP", "kafka:9092")
@@ -542,9 +543,12 @@ class App:
 
     def stream(self, flt=None, limit=PAGE):
         """The latest `limit` decisions passing the filter, newest first, with an
-        alert's reasons and a scenario's role and true type; and how many pass."""
+        alert's reasons and a scenario's role and true type; and how many pass.
+        A filter searches the last FILTER_WINDOW decisions, not only the last 400:
+        at the demo's speed those are a few seconds, and a rare match would come and go."""
         with self.decisions.lock:
-            recs = list(self.decisions.recent)
+            recs = (list(self.decisions.by_id.values())[-FILTER_WINDOW:] if flt
+                    else list(self.decisions.recent))
         if flt:
             recs = [r for r in recs if passes(
                 flt, r.get("sender_card"), r.get("receiver_card"), r.get("amount_uzs"),
