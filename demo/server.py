@@ -45,7 +45,8 @@ EPISODE_HOURS = 6       # how far around the picked row the episode's rows are s
 KINDS = ("NORMAL", "APP", "ATO", "MULE", "STRUCTURING")
 LIVE_WINDOW = 1000      # how many of the latest decisions the time figures cover
 PAGE = 20               # rows the stream and the queue show before "show more"
-FILTER_WINDOW = 10_000  # latest decisions a stream filter searches: ~3 min at the demo's speed
+FILTER_WINDOW = 10_000  # latest decisions a stream filter searches, so a rare match stays listed
+REPLAY_SPEED = 10       # the background stream, times faster than it happened: slow enough to read
 REPLAY_PREFIX = "replay-"   # an episode's ids: ml/retrain.py leaves them out
 
 KAFKA = os.getenv("KAFKA_BOOTSTRAP", "kafka:9092")
@@ -449,7 +450,7 @@ class Decisions:
 
 class Background:
     """data-generator's producer, unchanged: the held-out part from a random row,
-    200 times faster than it happened."""
+    REPLAY_SPEED times faster than it happened."""
 
     def __init__(self):
         self.proc = None
@@ -462,7 +463,7 @@ class Background:
             return
         self.proc = subprocess.Popen(
             [sys.executable, "kafka_producer.py", "--file", os.path.join("out", "transactions.csv"),
-             "--realtime", "--speed", "200", "--skip", str(skip),
+             "--realtime", "--speed", str(REPLAY_SPEED), "--skip", str(skip),
              "--bootstrap", KAFKA, "--topic", TOPIC_RAW],
             cwd=GEN, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -544,8 +545,8 @@ class App:
     def stream(self, flt=None, limit=PAGE):
         """The latest `limit` decisions passing the filter, newest first, with an
         alert's reasons and a scenario's role and true type; and how many pass.
-        A filter searches the last FILTER_WINDOW decisions, not only the last 400:
-        at the demo's speed those are a few seconds, and a rare match would come and go."""
+        A filter searches the last FILTER_WINDOW decisions, not only the last 400,
+        so a rare match does not come and go."""
         with self.decisions.lock:
             recs = (list(self.decisions.by_id.values())[-FILTER_WINDOW:] if flt
                     else list(self.decisions.recent))
