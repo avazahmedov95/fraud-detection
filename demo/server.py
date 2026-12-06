@@ -319,8 +319,9 @@ class Episodes:
         return r
 
     def replay_start(self, rng=random):
-        """A row of the held-out part to start the background replay at (--skip)."""
-        return rng.randrange(self.cut, max(self.cut + 1, len(self.df) - 1000))
+        """The time of a held-out row, for the background replay to start at (--from-time)."""
+        i = rng.randrange(self.cut, max(self.cut + 1, len(self.df) - 1000))
+        return _utc_iso(float(self.t[i]))
 
     def _prior(self, i):
         idx = self.by_sender[self.sender[i]]
@@ -458,12 +459,12 @@ class Background:
     def running(self):
         return self.proc is not None and self.proc.poll() is None
 
-    def start(self, skip):
+    def start(self, from_time):
         if self.running():
             return
         self.proc = subprocess.Popen(
             [sys.executable, "kafka_producer.py", "--file", os.path.join("out", "transactions.csv"),
-             "--realtime", "--speed", str(REPLAY_SPEED), "--skip", str(skip),
+             "--realtime", "--speed", str(REPLAY_SPEED), "--from-time", from_time,
              "--bootstrap", KAFKA, "--topic", TOPIC_RAW],
             cwd=GEN, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 

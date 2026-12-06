@@ -1,8 +1,10 @@
 """What the producer actually puts on the wire: typed values, not the strings
-csv.DictReader returns ("False" is truthy)."""
+csv.DictReader returns ("False" is truthy); and where a replay from a time starts."""
 
 import csv
+import io
 import os
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -88,3 +90,38 @@ def test_every_generated_row_survives_the_conversion():
             msg = P._row_to_message(row)
             assert isinstance(msg["active_call"], bool), i
             assert isinstance(msg["amount_uzs"], int), i
+
+
+def _replay_from(tmp_path, times, t, newline="\n"):
+    """The ids a replay from time `t` sends, over a file holding `times` in order."""
+    path = tmp_path / "rows.csv"
+    lines = ["transaction_id,event_time,amount_uzs"]
+    lines += [f"t{i},{x},{100 + i}" for i, x in enumerate(times)]
+    path.write_bytes((newline.join(lines) + newline).encode())
+    with open(path, "rb") as f:
+        header = next(csv.reader([f.readline().decode()]))
+        P.seek_time(f, datetime.fromisoformat(t), header.index("event_time"))
+        rows = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", newline=""),
+                              fieldnames=header)
+        return [r["transaction_id"] for r in rows]
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+def test_a_replay_starts_at_the_first_row_at_or_after_its_time(tmp_path, newline):
+    times = ["2025-01-27T13:00:00", "2025-01-27T13:00:00.500000", "2025-01-27T13:00:01",
+             "2025-01-27T13:00:01", "2025-01-27T13:05:00.250000"]
+    def first(t):
+        return (_replay_from(tmp_path, times, t, newline) or [None])[0]
+    assert first("2025-01-27T12:00:00") == "t0"           # before the first row
+    assert first("2025-01-27T13:00:00.500") == "t1"        # a row's own time
+    assert first("2025-01-27T13:00:00.700") == "t2"        # between two rows
+    assert first("2025-01-27T14:00:00") is None            # after the last row
+    # Of two rows at one time, the first; and every row after it, whole.
+    assert _replay_from(tmp_path, times, "2025-01-27T13:00:01", newline) == ["t2", "t3", "t4"]
+
+
+def test_every_row_can_start_a_replay(tmp_path):
+    base = datetime(2025, 1, 27)
+    times = [(base + timedelta(milliseconds=1500 * (i // 2))).isoformat() for i in range(200)]
+    for i, t in enumerate(times):                          # pairs share a time
+        assert _replay_from(tmp_path, times, t)[0] == f"t{i - i % 2}", t

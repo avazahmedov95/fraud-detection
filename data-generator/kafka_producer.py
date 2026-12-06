@@ -4,6 +4,7 @@ stamps ingested_at (t0 for every latency figure) and ingress_hash."""
 
 import argparse
 import csv
+import io
 import json
 import os
 import sys
@@ -64,6 +65,30 @@ def _row_to_message(row):
     return msg
 
 
+def seek_time(f, t, col):
+    """Moves `f` (binary, just past the header) to the first row at or after time `t`;
+    `col` is the event_time column. The file is sorted by time, so a binary search
+    reads a few dozen rows, not every row before the start: over a Windows shared
+    folder those took minutes."""
+    def row_from(pos):                    # the first row that starts at or after pos
+        f.seek(pos - 1)
+        f.readline()                      # the rest of the row pos - 1 is in
+        start, line = f.tell(), f.readline()
+        when = (datetime.fromisoformat(next(csv.reader([line.decode()]))[col])
+                if line.strip() else None)
+        return start, when
+
+    lo, hi = f.tell(), os.fstat(f.fileno()).st_size
+    while lo < hi:
+        mid = (lo + hi) // 2
+        when = row_from(mid)[1]
+        if when is None or when >= t:
+            hi = mid
+        else:
+            lo = mid + 1
+    f.seek(row_from(lo)[0])
+
+
 def main():
     ap = argparse.ArgumentParser(description="Replay transactions.csv into Kafka")
     ap.add_argument("--file", required=True)
@@ -75,7 +100,8 @@ def main():
     ap.add_argument("--speed", type=float, default=200.0,
                     help="time-compression factor for --realtime")
     ap.add_argument("--limit", type=int, default=None, help="stop after N messages")
-    ap.add_argument("--skip", type=int, default=0, help="drop the first N rows")
+    ap.add_argument("--from-time", default=None,
+                    help="start at the first row at or after this event_time")
     ap.add_argument("--encrypt", action="store_true",
                     help="AES-256-GCM the payload; needs PAYLOAD_KEY_HEX")
     ap.add_argument("--tls", action="store_true",
@@ -103,15 +129,16 @@ def main():
                              key_serializer=lambda k: k.encode(),
                              value_serializer=_serialize, **tls)
 
-    sent, skipped, prev_dt = 0, 0, None
+    sent, prev_dt = 0, None
     interrupted = False
     try:
-        with open(args.file, newline="") as f:
-            for row in csv.DictReader(f):
-                # Before the pacing clock: the first row SENT sets prev_dt.
-                if skipped < args.skip:
-                    skipped += 1
-                    continue
+        with open(args.file, "rb") as f:
+            header = next(csv.reader([f.readline().decode()]))
+            if args.from_time:
+                seek_time(f, datetime.fromisoformat(args.from_time), header.index("event_time"))
+            rows = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", newline=""),
+                                  fieldnames=header)
+            for row in rows:
                 if args.realtime:
                     dt = datetime.fromisoformat(row["event_time"])
                     if prev_dt is not None:
@@ -134,7 +161,7 @@ def main():
 
     producer.flush()
     print(f"produced {sent:,} messages to '{args.topic}'"
-          + (f" (rows {args.skip:,}..{args.skip + sent:,})" if args.skip else "")
+          + (f" (from {args.from_time})" if args.from_time else "")
           + (" (stopped by hand)" if interrupted else ""))
 
 

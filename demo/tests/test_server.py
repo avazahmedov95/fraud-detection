@@ -181,7 +181,8 @@ def test_a_masked_card_shows_the_bin_head_and_the_last_four():
 def test_the_background_replay_starts_in_the_part_the_model_never_saw(tmp_path):
     lib = _app_library(tmp_path)
     rng = random.Random(4)
-    assert all(lib.replay_start(rng) >= lib.cut for _ in range(50))
+    first_held_out = S._utc_iso(float(lib.t[lib.cut]))
+    assert all(lib.replay_start(rng) >= first_held_out for _ in range(50))
 
 
 def test_the_page_opens_only_when_the_fraud_job_itself_is_running():
