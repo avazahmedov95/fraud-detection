@@ -91,7 +91,10 @@ Every decision is stored with its feature values (`features` in
 4. It compares the two by F1 on decisions made at least a week ago, when clients
    have had time to report missed frauds: the latest fifth of those, which neither
    model learned from. On newer decisions the known frauds would be mostly the ones
-   the current model held, and the comparison would favour it.
+   the current model held, and the comparison would favour it. The new model counts
+   as better only if its F1 is higher in at least 95% of 1,000 random redraws of
+   those rows: with 30 known frauds, one fraud moves F1 by about 3 points, so a
+   single comparison can be luck.
 
 It saves the new model in `models/candidate/` and changes nothing else. Each run's
 outcome goes to `models/retrain_status.json`, which the demo shows, and to

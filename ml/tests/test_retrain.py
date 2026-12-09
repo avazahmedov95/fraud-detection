@@ -1,6 +1,6 @@
 """retrain.py's pieces that decide: the split, the cut-off that keeps the workload,
-what an alert list makes of the known frauds, the drift measure, and the outcome
-each run leaves for the demo page."""
+what an alert list makes of the known frauds, how sure a win is, the drift measure,
+and the outcome each run leaves for the demo page."""
 
 import json
 
@@ -65,6 +65,27 @@ def test_an_alert_list_is_read_against_the_known_frauds():
     r = R.read(y, np.array([0.9, 0.8, 0.2, 0.1, 0.7]), 0.5)
     assert (r["alerts"], r["caught"], r["fraud"]) == (3, 2, 3)
     assert r["precision"] == pytest.approx(2 / 3) and r["recall"] == pytest.approx(2 / 3)
+
+
+def alerts(caught, false):
+    """Alerts on the first `caught` of 30 frauds and on `false` honest rows."""
+    a = np.zeros(1000, bool)
+    a[:caught] = a[100:100 + false] = True
+    return a
+
+
+Y30 = np.r_[np.ones(30, int), np.zeros(970, int)]
+
+
+def test_one_more_fraud_of_thirty_is_not_a_sure_win():
+    """It lifts F1 by about 4 points, but a redraw can leave that fraud out."""
+    chance = R.chance_better(Y30, alerts(18, 6), alerts(19, 5))
+    assert 0.5 < chance < R.SURE
+
+
+def test_a_clear_lead_is_a_sure_win_and_a_copy_never_wins():
+    assert R.chance_better(Y30, alerts(18, 6), alerts(28, 2)) > R.SURE
+    assert R.chance_better(Y30, alerts(18, 6), alerts(18, 6)) == 0.0
 
 
 def test_an_unmoved_feature_reads_near_zero_and_a_moved_one_far_from_it():

@@ -339,8 +339,8 @@ ru: {
   rt_on: "Включено. Последний запуск: {when}, следующий: {next}.",
   rt_rows: "Мало решений для сравнения: {n} свежих из нужных {need}. Модель не менялась.",
   rt_fraud: "Мало подтверждённого мошенничества среди сравниваемых переводов: {n} из нужных {need}. Модель не менялась — подтверждайте случаи в очереди.",
-  rt_better: "Новая модель лучше по F1: {fa} против {fb} (тревог — {na} против {nb}, поймано — {a} против {b}). Включает её человек: .\\run.ps1 promote-model.",
-  rt_not: "Новая модель не лучше по F1: {fa} против {fb} (тревог — {na} против {nb}, поймано — {a} против {b}). Оставлена прежняя.",
+  rt_better: "Новая модель лучше по F1: {fa} против {fb} (тревог — {na} против {nb}, поймано — {a} против {b}); F1 выше в {p} случайных пересчётов, а нужно не меньше 95%. Включает её человек: .\\run.ps1 promote-model.",
+  rt_not: "Новая модель не наверняка лучше по F1: {fa} против {fb} (тревог — {na} против {nb}, поймано — {a} против {b}); F1 выше лишь в {p} случайных пересчётов, а нужно не меньше 95%. Оставлена прежняя.",
   rt_failed: "Запуск не удался: {e}",
   rt_moved: "Сильнее всего изменились признаки: {f}.",
   sec: "с", min: "мин", hour: "ч",
@@ -452,8 +452,8 @@ en: {
   rt_on: "On. Last run: {when}, next: {next}.",
   rt_rows: "Too few decisions to compare: {n} recent of the {need} needed. The model is unchanged.",
   rt_fraud: "Too little confirmed fraud among the transfers compared: {n} of the {need} needed. The model is unchanged — confirm cases in the queue.",
-  rt_better: "The new model is better by F1: {fa} against {fb} (alerts {na} against {nb}, caught {a} against {b}). A person switches it on: .\\run.ps1 promote-model.",
-  rt_not: "The new model is not better by F1: {fa} against {fb} (alerts {na} against {nb}, caught {a} against {b}). The current one stays.",
+  rt_better: "The new model is better by F1: {fa} against {fb} (alerts {na} against {nb}, caught {a} against {b}); its F1 is higher in {p} of random redraws, at least 95% needed. A person switches it on: .\\run.ps1 promote-model.",
+  rt_not: "The new model is not surely better by F1: {fa} against {fb} (alerts {na} against {nb}, caught {a} against {b}); its F1 is higher in only {p} of random redraws, at least 95% needed. The current one stays.",
   rt_failed: "The run failed: {e}",
   rt_moved: "Most moved features: {f}.",
   sec: "s", min: "min", hour: "h",
@@ -817,7 +817,7 @@ function retrainText(s) {
   const at = sec => new Date(sec * 1000).toLocaleString(locale(), {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
   const when = at(s.at), next = s.every_hours ? at(s.at + s.every_hours * 3600) : "—";
   const need = s.needed || {};
-  const vs = () => ({fa: pct(s.retrained.f1), fb: pct(s.served.f1), na: fmtInt(s.retrained.alerts),
+  const vs = () => ({fa: pct(s.retrained.f1), fb: pct(s.served.f1), p: pct(s.chance_better), na: fmtInt(s.retrained.alerts),
                      nb: fmtInt(s.served.alerts), a: fmtInt(s.retrained.caught), b: fmtInt(s.served.caught)});
   const body = {
     too_few_rows: () => fill(t("rt_rows"), {n: fmtInt(s.recent || 0), need: fmtInt(need.rows)}),

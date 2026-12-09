@@ -40,7 +40,9 @@
    sets the new model's alert level for as many alerts as the current one and
    compares the two by F1 on decisions made at least a week ago, when clients'
    reports have come in, and reports which features have changed since training
-   (drift). The demo's replays of the test days are left out of the training.
+   (drift). The new model counts as better only if its F1 is higher in at least 95%
+   of 1,000 random redraws of those decisions, so one lucky fraud does not decide.
+   The demo's replays of the test days are left out of the training.
    Each run shows in Grafana; a person reads it there and decides whether to switch
    the new model on.
 

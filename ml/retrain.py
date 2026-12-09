@@ -23,6 +23,11 @@ CANDIDATE_DIR = os.path.join(T.MODELS_DIR, "candidate")
 STATUS = os.path.join(T.MODELS_DIR, "retrain_status.json")
 #: Fewer known frauds in the deciding rows, and a comparison is noise.
 MIN_FRAUD = 30
+#: With 30 known frauds one fraud moves F1 by about 3 points, so one comparison can be
+#: luck: the deciding rows are drawn again DRAWS times, and the retrained model must
+#: win at least SURE of them.
+DRAWS = 1000
+SURE = 0.95
 #: Population stability index over which a feature has moved (under 0.1: stable).
 PSI_MOVED = 0.25
 #: Fewer recent decisions, and a PSI reads the sample, not the traffic.
@@ -107,6 +112,19 @@ def read(y, p, cut):
             "pr_auc": float(average_precision_score(y, p)) if fraud else None}
 
 
+def chance_better(y, old_alert, new_alert, draws=DRAWS, seed=0):
+    """The share of redraws of the deciding rows, each row counted a Poisson(1) number
+    of times, in which the retrained model's F1 beats the served one's."""
+    keep = (y == 1) | old_alert | new_alert            # other rows move neither F1
+    fraud, old, new = (a[keep].astype(int) for a in (y == 1, old_alert, new_alert))
+    w = np.random.default_rng(seed).poisson(1.0, size=(draws, len(fraud)))
+    known = w @ fraud
+
+    def f1(alert):
+        return 2 * (w @ (alert * fraud)) / np.maximum(w @ alert + known, 1)
+    return float(np.mean(f1(new) > f1(old)))
+
+
 def psi(ref, cur, bins=10):
     """How far a feature moved from `ref` to `cur` (population stability index) over
     `ref`'s deciles; NaN is a bin of its own."""
@@ -180,17 +198,20 @@ def run(cache):
                                np.concatenate([yh[:hfit], y[:fit]]))
     new_cut = same_workload_cut(model.predict(X[fit:cut]), served.predict(X[fit:cut]),
                                 served_cut)
-    old = read(y[cut:], served.predict(X[cut:]), served_cut)
-    new = read(y[cut:], model.predict(X[cut:]), new_cut)
+    old_p, new_p = served.predict(X[cut:]), model.predict(X[cut:])
+    old, new = read(y[cut:], old_p, served_cut), read(y[cut:], new_p, new_cut)
     print(f"\n=== the latest {len(y) - cut:,} decisions, {known} known frauds, "
           f"neither model trained on them ===")
     for label, r in (("served", old), ("retrained", new)):
         print(f"  {label:<10} alerts {r['alerts']:>6}  caught {r['caught']:>5}  "
               f"precision {r['precision']:.1%}  recall {r['recall']:.1%}  F1 {r['f1']:.1%}  "
               f"PR-AUC {r['pr_auc']:.3f}")
-    better = new["f1"] > old["f1"]
-    print("\nThe retrained model is better here: promote it with .\\run.ps1 promote-model."
-          if better else "\nThe retrained model is not better here: keep the served one.")
+    chance = chance_better(y[cut:], old_p >= served_cut, new_p >= new_cut)
+    better = chance >= SURE
+    print(f"\nThe retrained model's F1 is higher in {chance:.0%} of {DRAWS:,} redraws of these "
+          f"rows; {SURE:.0%} are needed.")
+    print("The retrained model is better here: promote it with .\\run.ps1 promote-model."
+          if better else "The retrained model is not surely better here: keep the served one.")
 
     os.makedirs(CANDIDATE_DIR, exist_ok=True)
     joblib.dump(model, os.path.join(CANDIDATE_DIR, "model.joblib"))
@@ -202,13 +223,14 @@ def run(cache):
                        committee=len(T.COMMITTEE_SEEDS)), fh, indent=2)
     with open(os.path.join(CANDIDATE_DIR, "metrics.json"), "w") as fh:
         json.dump(dict(pr_auc=new["pr_auc"], thresholds=dict(review=new_cut), at_review=new,
-                       by_fraud_type={}, served=old, better=better, drift=moved,
+                       by_fraud_type={}, served=old, better=better, chance_better=chance,
+                       drift=moved,
                        measured_on=f"the latest {len(y) - cut} logged decisions, "
                                    f"labelled by analysts' verdicts and clients' reports"),
                   fh, indent=2)
     print(f"candidate written to {CANDIDATE_DIR}/")
     return dict(status, outcome="better" if better else "not_better", deciding_fraud=known,
-                served=old, retrained=new)
+                served=old, retrained=new, chance_better=chance)
 
 
 def write_status(status, every_hours):
