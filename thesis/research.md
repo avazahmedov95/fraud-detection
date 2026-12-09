@@ -67,7 +67,7 @@ neutral. The whole system runs on Apache Flink.
 4. **Data from people helps most now.** A memory of the accounts in confirmed
    frauds, built from analysts' decisions, raised F1 on IBM AML in all five runs, by
    3.7 to 6.3 points. In a month through the running system, false holds fell from
-   155 in the first ten days to 58 in the last eleven as the history and the memory
+   147 in the first ten days to 70 in the last eleven as the history and the memory
    grew. Retraining on people's decisions catches 1.8 times as many frauds of a new
    scheme (`results.md`).
 5. **Time is lost in waiting, not in the model.** The model takes 0.4 ms and the

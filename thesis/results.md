@@ -173,34 +173,36 @@ holds 142 of 313 (45%) without the test transfer, 3 (1%) with one 10 minutes bef
 
 ## A month through the running system
 
-On 11-12 November a new month went through the running system: 500,000 transfers,
-907 of them fraud, from people and cards the system had never seen, at 100 a second.
-A script played the analyst: a day after each hold it gave the true verdict. Half of
-the clients reported a missed fraud a week later.
+On 10 December a new month went through the running system, with the second look
+as rebuilt on 9 December: 500,000 transfers, 919 of them fraud, from people and
+cards the system had never seen, at 100 a second. A script played the analyst: a
+day after each hold it gave the true verdict. Half of the clients reported a missed
+fraud a week later.
 
 | days | frauds caught | holds | holds that were fraud |
 |---|---|---|---|
-| 1-10 | 169 of 306 (55%) | 324 | 52% |
-| 11-20 | 165 of 283 (58%) | 247 | 67% |
-| 21-31 | 179 of 318 (56%) | 237 | 76% |
-| the month | 513 of 907 (57%) | 808 | 63% |
+| 1-10 | 216 of 334 (65%) | 363 | 60% |
+| 11-20 | 153 of 263 (58%) | 223 | 69% |
+| 21-31 | 202 of 322 (63%) | 272 | 74% |
+| the month | 571 of 919 (62%) | 858 | 67% |
 
 At first every sender and payee is new. As their history and the memory of
-confirmed fraud accounts grow, false holds fall from 155 in the first ten days to 58
-in the last eleven. The bank learned of 646 of the 907 frauds (71%): the analyst
-confirmed 502, clients reported 144.
+confirmed fraud accounts grow, false holds fall from 147 in the first ten days to 70
+in the last eleven. The bank learned of 676 of the 919 frauds (74%): the analyst
+confirmed 553, clients reported 123.
 
-A model retrained on these labels was about as good as the served one: on the
-77,601 decisions a week old or more it caught 62 of the 124 frauds against 59 at
-the same 74 alerts (F1 62.9% against 59.6% on the true answers), and on the main
-dataset's last six days the same 132 of 233 with 166 alerts against 169. So the
-served model stays: a month of fraud types the model already knows adds little. The
-week was read on the transfers' own time, since the month streamed in 92 minutes;
-the retrainer reads it on the clock the decisions were made. The October run of this
-test showed two faults in the retrainer, both fixed: it compared the models on
-decisions too new for clients' reports, which favours the served model; and it
-learned from the rows where the served model's cut-off was set, which broke the
-second look's band after a switch.
+A model retrained on these labels was a little better than the served one: on the
+77,007 decisions a week old or more it caught 85 of the 168 frauds against 80 at
+the same 99 alerts (F1 63.2% against 59.9% on the true answers), and on the main
+dataset's last six days 135 of 233 against 132, with 166 alerts against 169. But its
+F1 was higher in only 92.5% of 1,000 redraws of the compared decisions, under the
+95% the retrainer needs, so the served model stays: a month of fraud types the model
+already knows adds little. The week was read on the transfers' own time, since the
+month streamed in 95 minutes; the retrainer reads it on the clock the decisions were
+made. The October run of this test showed two faults in the retrainer, both fixed:
+it compared the models on decisions too new for clients' reports, which favours the
+served model; and it learned from the rows where the served model's cut-off was set,
+which broke the second look's band after a switch.
 
 ## Retraining when fraud changes
 

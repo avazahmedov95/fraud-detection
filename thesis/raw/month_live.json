@@ -1,87 +1,91 @@
 {
- "_about": "11-12 November 2026: a month through the running system (the docker compose stack with the served model, the second look and the 11 rules), the generator on real statistics, seed 901, September 2025: 500,000 transfers with 907 frauds, people and cards the system had never seen, at about 100 a second (92 minutes). A script in the demo container played the analyst (the true verdict a day after each hold, by the stream's clock) and the clients (half of the missed frauds reported a week after them). 'periods': days of the month; 'known': what the bank learned. 'retraining': retrain.py's steps with the week read on the transfers' own time, as the month streamed 500 times faster than real: a model fitted on the main dataset's fitting rows and the first 64% of the month's settled decisions (known labels), its cut-off for the served model's workload on the next 16%, both read on the last 20% on what the bank knew and on the generator's true answers, and on the main dataset's last six days.",
+ "_about": "10 December 2026: a month through the running system (the docker compose stack with the served model, the second look as rebuilt on 9 December and the 11 rules), the generator on real statistics, seed 902, March 2025: 500,000 transfers with 919 frauds, people and cards the system had never seen, at about 100 a second (95 minutes). 11 of the 1,015 transfers sent to the second look waited past its 5 s deadline and were held unscored, 10 of them in the first four minutes. A script in the demo container played the analyst (the true verdict a day after each hold, by the stream's clock) and the clients (half of the missed frauds reported a week after them). 'periods': days of the month; 'known': what the bank learned. 'retraining': retrain.py's steps with the week read on the transfers' own time, as the month streamed about 460 times faster than real: a model fitted on the main dataset's fitting rows and the first 64% of the month's settled decisions (known labels), its cut-off for the served model's workload on the next 16%, both read on the last 20% on what the bank knew and on the generator's true answers, and on the main dataset's last six days; 'chance_better': the share of 1,000 redraws of the last 20% in which the retrained model's F1 beats the served one's (retrain.py calls it better at 95%).",
  "transfers": 500000,
- "frauds": 907,
+ "frauds": 919,
  "periods": {
   "1-10": {
-   "frauds": 306,
-   "caught": 169,
-   "holds": 324,
-   "fraud_holds": 169
+   "frauds": 334,
+   "caught": 216,
+   "holds": 363,
+   "fraud_holds": 216
   },
   "11-20": {
-   "frauds": 283,
-   "caught": 165,
-   "holds": 247,
-   "fraud_holds": 165
+   "frauds": 263,
+   "caught": 153,
+   "holds": 223,
+   "fraud_holds": 153
   },
   "21-31": {
-   "frauds": 318,
-   "caught": 179,
-   "holds": 237,
-   "fraud_holds": 179
+   "frauds": 322,
+   "caught": 202,
+   "holds": 272,
+   "fraud_holds": 202
   },
   "month": {
-   "frauds": 907,
-   "caught": 513,
-   "holds": 808,
-   "fraud_holds": 513
+   "frauds": 919,
+   "caught": 571,
+   "holds": 858,
+   "fraud_holds": 571
   }
  },
  "known": {
-  "analyst_confirmed": 502,
-  "client_reports": 144
+  "analyst_confirmed": 553,
+  "client_reports": 123
  },
  "retraining": {
   "rows": {
    "month": 500000,
-   "settled": 388004,
-   "fit": 248322,
-   "cutoff": 62081,
-   "compared": 77601
+   "settled": 385035,
+   "fit": 246422,
+   "cutoff": 61606,
+   "compared": 77007
   },
   "served_cut": 0.2723755443534573,
-  "new_cut": 0.317583423177026,
+  "new_cut": 0.31578905279596464,
   "known": {
    "served": {
-    "alerts": 74,
-    "caught": 59,
-    "fraud": 95,
-    "precision": 0.7972972972972973,
-    "recall": 0.6210526315789474,
-    "f1": 0.6982248520710059,
-    "pr_auc": 0.7118399660085224
+    "alerts": 99,
+    "caught": 80,
+    "fraud": 137,
+    "precision": 0.8080808080808081,
+    "recall": 0.583941605839416,
+    "f1": 0.6779661016949151,
+    "pr_auc": 0.7482563498331567
    },
    "retrained": {
-    "alerts": 73,
-    "caught": 59,
-    "fraud": 95,
-    "precision": 0.8082191780821918,
-    "recall": 0.6210526315789474,
-    "f1": 0.7023809523809524,
-    "pr_auc": 0.7024752895138471
+    "alerts": 98,
+    "caught": 84,
+    "fraud": 137,
+    "precision": 0.8571428571428571,
+    "recall": 0.6131386861313869,
+    "f1": 0.7148936170212766,
+    "pr_auc": 0.7768817177459431
    }
   },
   "true": {
    "served": {
-    "alerts": 74,
-    "caught": 59,
-    "fraud": 124,
-    "precision": 0.7972972972972973,
-    "recall": 0.47580645161290325,
-    "f1": 0.595959595959596,
-    "pr_auc": 0.657508050549926
+    "alerts": 99,
+    "caught": 80,
+    "fraud": 168,
+    "precision": 0.8080808080808081,
+    "recall": 0.47619047619047616,
+    "f1": 0.5992509363295879,
+    "pr_auc": 0.6832165143652905
    },
    "retrained": {
-    "alerts": 73,
-    "caught": 62,
-    "fraud": 124,
-    "precision": 0.8493150684931506,
+    "alerts": 98,
+    "caught": 84,
+    "fraud": 168,
+    "precision": 0.8571428571428571,
     "recall": 0.5,
-    "f1": 0.6294416243654822,
-    "pr_auc": 0.6643086645936204
+    "f1": 0.631578947368421,
+    "pr_auc": 0.7301947724759658
    },
-   "retrained_caught_at_served_alerts": 62
+   "retrained_caught_at_served_alerts": 85
+  },
+  "chance_better": {
+   "known": 0.925,
+   "true": 0.937
   },
   "main_test": {
    "served": {
@@ -95,12 +99,12 @@
    },
    "retrained": {
     "alerts": 166,
-    "caught": 132,
+    "caught": 135,
     "fraud": 233,
-    "precision": 0.7951807228915663,
-    "recall": 0.5665236051502146,
-    "f1": 0.6616541353383459,
-    "pr_auc": 0.6957166054929758
+    "precision": 0.8132530120481928,
+    "recall": 0.5793991416309013,
+    "f1": 0.6766917293233083,
+    "pr_auc": 0.6939269099963918
    }
   }
  }

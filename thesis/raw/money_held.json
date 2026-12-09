@@ -98,8 +98,8 @@
  "second_look": {
   "band_rows": 138,
   "band_fraud_missed": 37,
-  "holds": 38,
-  "holds_fraud": 16,
-  "lowered_extra_fraud": 17
+  "holds": 52,
+  "holds_fraud": 23,
+  "lowered_extra_fraud": 21
  }
 }
