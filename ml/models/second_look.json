@@ -1,7 +1,7 @@
 {
   "from": 0.0486770226426044,
   "review": 0.2723755443534573,
-  "cut": 0.9062189625740051,
+  "cut": 0.26265751739740373,
   "pieces": 2,
   "checkpoint": "tabpfn-v3.5-20260909_multiclass.safetensors",
   "checkpoint_sha256": "4f1e155b09ae1c9860c75cd0a16f811b7431ddac4cb8022ee5e4498070f44149",

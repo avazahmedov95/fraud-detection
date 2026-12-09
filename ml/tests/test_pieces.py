@@ -1,4 +1,4 @@
-"""TabPFN's context, cut into pieces it can read (second_look.py)."""
+"""TabPFN's context: the hard rows, cut into pieces it can read (second_look.py)."""
 
 import numpy as np
 
@@ -24,10 +24,22 @@ def test_the_matrix_cache_is_read_only_for_the_data_it_was_built_from(tmp_path, 
     assert len(built) == 2
 
 
-def test_every_piece_holds_all_the_fraud_and_the_ordinary_rows_are_dealt_once():
+def test_every_piece_holds_all_the_fraud_and_honest_rows_only_from_the_given_ones_once():
     y = np.zeros(60_000, "int8")
     y[::20] = 1                                            # 3,000 fraud rows
-    pieces = SL.pieces(y)
+    given = np.arange(10_000, 20_000)                      # 9,500 honest, 500 fraud
+    pieces = SL.pieces(y, given)
+    assert len(pieces) == SL.PIECES
     assert all(y[p].sum() == 3_000 and len(p) <= SL.TABPFN_ROWS for p in pieces)
-    legit = np.concatenate([p[y[p] == 0] for p in pieces])
-    assert np.array_equal(np.sort(legit), np.flatnonzero(y == 0))
+    honest = np.concatenate([p[y[p] == 0] for p in pieces])
+    assert len(np.unique(honest)) == len(honest) == SL.PIECES * (SL.TABPFN_ROWS - 3_000)
+    assert np.isin(honest, given).all()
+
+
+def test_the_hard_rows_are_ranked_just_under_the_alert_level():
+    rng = np.random.default_rng(0)
+    X = rng.random((20_000, 3))
+    y = (X[:, 0] + rng.normal(0, 0.03, 20_000) > 0.95).astype(int)
+    rows = SL.hard_rows(X, y, alert_share=0.02, share=0.10)
+    assert abs(len(rows) - 2_000) < 100
+    assert 0.88 < np.median(X[rows, 0]) < 0.97                # the rows ranked 2-12% from the top

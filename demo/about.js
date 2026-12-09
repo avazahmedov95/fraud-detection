@@ -105,7 +105,7 @@ ru: {
       "Переводы с риском чуть ниже уровня тревоги ждут около секунды, пока их проверит вторая модель — TabPFN.",
       "Видит мошенничество — перевод задерживается и попадает к аналитику, иначе уходит.",
       "Не ответила за 5 секунд или недоступна — перевод не ждёт дальше: он задерживается для аналитика.",
-      "На отложенных данных в этой полосе было 37 мошенничеств, которые основная модель пропускала. Вторая проверка нашла 16 из них, и доля пойманного мошенничества выросла с 56,7% до 63,5%."]],
+      "На отложенных данных в этой полосе было 37 мошенничеств, которые основная модель пропускала. Вторая проверка нашла 23 из них, и доля пойманного мошенничества выросла с 56,7% до 66,5%."]],
     sink: ["Запись в базу", "Python", "sink-writer", [
       "Читает решения из Kafka и пачками записывает их в ClickHouse; на каждое задержание открывает дело для аналитика.",
       "Если база недоступна, продолжает работать и считает, сколько записей потеряно."]],
@@ -256,7 +256,7 @@ en: {
       "Transfers with a risk just under the alert level wait about a second while a second model, TabPFN, looks at them.",
       "If it sees fraud, the transfer is held for the analyst; otherwise it goes.",
       "If it has not answered within 5 seconds, or is down, the transfer waits no longer: it is held for the analyst.",
-      "On held-out data this band held 37 frauds the main model missed. The second look found 16 of them, and the share of fraud caught rose from 56.7% to 63.5%."]],
+      "On held-out data this band held 37 frauds the main model missed. The second look found 23 of them, and the share of fraud caught rose from 56.7% to 66.5%."]],
     sink: ["Sink writer", "Python", "sink-writer", [
       "Reads the decisions from Kafka and writes them to ClickHouse in batches; opens a case for the analyst on every hold.",
       "When a database is down it keeps running and counts how many records were lost."]],

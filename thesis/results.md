@@ -12,12 +12,11 @@ the model never saw while learning.
 | | recall | precision | F1 | alerts | fraud caught |
 |---|---|---|---|---|---|
 | model | 56.7% | 78.1% | 65.7% | 169 | 132 |
-| model + second look | 63.5% | 71.5% | 67.3% | 207 | 148 |
+| model + second look | 66.5% | 70.1% | 68.3% | 221 | 155 |
 
-The second look holds 38 more transfers, 16 of them fraud. Lowering the cut-off to
-the same 38 alerts would catch 17, so on this dataset the second look is no better
-than a lower cut-off; on 20 fresh datasets it is (below). By type, the model catches
-structuring 62%, account takeover 76%, mules 61% and APP 30%.
+The second look holds 52 more transfers, 23 of them fraud. Lowering the cut-off to
+the same 52 alerts would catch 21. By type, the model catches structuring 62%,
+account takeover 76%, mules 61% and APP 30%.
 
 ## Money held
 
@@ -25,20 +24,20 @@ The same six days in money, from the generated amounts: 2,179.2 billion UZS in a
 802.2 million of it in the 233 frauds. Only the victims' money counts: APP, account
 takeover and mules, 186 frauds with 410.1 million UZS. Structuring (392.1 million in
 47 transfers) is the client's own money split under the threshold, so holding it
-saves no one's money; the system holds 74.9% of it. The rules alone are the job with
+saves no one's money; the system holds 75.6% of it. The rules alone are the job with
 no model and its 11 rules (11 November).
 
 | | alerts | victims' money held, million UZS | share of victims' money | honest transfers held |
 |---|---|---|---|---|
 | rules alone | 10,680 | 97.6 | 23.8% | 10,641 |
 | model | 169 | 193.3 | 47.1% | 37 |
-| model + second look | 207 | 218.1 | 53.2% | 59 |
+| model + second look | 221 | 246.0 | 60.0% | 66 |
 
-By type, with the second look: account takeover 81.8%, mules 55.9%, APP 23.8%. Only
+By type, with the second look: account takeover 82.1%, mules 62.4%, APP 37.2%. Only
 39 of the rules' 10,680 alerts are fraud: with amounts as large as real ones, the
 amount rules fire on many honest transfers. An analyst's hour costs about 94,000 UZS
 (16.6 million UZS a month in finance and insurance in 2025, Statistics Agency,
-siat.stat.uz/data/464; 176 hours). One alert of the system holds 1.05 million UZS of
+siat.stat.uz/data/464; 176 hours). One alert of the system holds 1.11 million UZS of
 the victims' money, so the alerts pay for themselves unless a case takes more than
 11 hours; one alert of the rules alone holds about 9,000 UZS, about 6 minutes.
 
@@ -46,17 +45,21 @@ the victims' money, so the alerts pay for themselves unless a case takes more th
 
 One test of 233 frauds moves by a case or two either way, so on 11 November we
 repeated it on 20 datasets with new seeds (201-220, 3,642 test frauds), never used
-while building the system. Averages with 95% intervals:
+while building the system; the second look again on 9 December, with its new
+examples. Averages with 95% intervals:
 
 | | recall | precision | F1 | alerts | fraud caught |
 |---|---|---|---|---|---|
 | model | 59.9% ± 2.3 | 74.4% ± 3.5 | 66.0% ± 1.4 | 2,963 | 2,179 |
-| cut-off lowered to as many alerts | 65.7% ± 2.0 | 65.6% ± 3.8 | 65.2% ± 1.6 | 3,714 | 2,393 |
-| model + second look | 66.8% ± 2.0 | 66.7% ± 4.0 | 66.3% ± 1.8 | 3,714 | 2,431 |
+| cut-off lowered to as many alerts | 65.4% ± 2.1 | 65.5% ± 3.3 | 65.1% ± 1.5 | 3,681 | 2,381 |
+| model + second look | 67.3% ± 1.8 | 67.6% ± 3.6 | 67.1% ± 1.6 | 3,681 | 2,452 |
 
-The second look beats a lowered cut-off on 14 datasets, ties on 2 and loses on 4:
-F1 +1.1 [+0.5, +1.7]. Against the model alone it gives seven points of recall for
-eight of precision.
+The second look beats a lowered cut-off on all 20 datasets: F1 +2.0 [+1.4, +2.6].
+Against the model alone it gives seven points of recall for seven of precision.
+Until 9 December TabPFN's honest examples were drawn at random, and nearly all were
+plainly honest. With honest transfers the model ranks just under its alert level,
+F1 rose from 66.3% to 67.1% (higher on 14 datasets, lower on 6), 54 fewer honest
+transfers were held, and the victims' money held stayed the same (57.8%).
 
 The four day-level features (money into the payee, payers new to it, the sender's
 first-time payees and the money sent to them) were added on 13 October. On 20

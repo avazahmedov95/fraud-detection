@@ -3,13 +3,13 @@
   "own": {
     "key": "own",
     "second": {
-      "ru": "Вторая проверка TabPFN: полнота 56,7% → 63,5%, тревог 169 → 207. На 20 новых наборах данных в среднем: полнота 59,9% → 66,8%, точность 74,4% → 66,7%, F1 66,0% → 66,3%; лучше простого снижения порога на 14 наборах из 20, на 2 — вровень, на 4 — хуже",
-      "en": "TabPFN's second look: recall 56.7% → 63.5%, alerts 169 → 207. Over 20 fresh datasets on average: recall 59.9% → 66.8%, precision 74.4% → 66.7%, F1 66.0% → 66.3%; better than simply lowering the cut-off on 14 datasets of 20, level on 2, worse on 4"
+      "ru": "Вторая проверка TabPFN: полнота 56,7% → 66,5%, тревог 169 → 221. На 20 новых наборах данных в среднем: полнота 59,9% → 67,3%, точность 74,4% → 67,6%, F1 66,0% → 67,1%; лучше простого снижения порога на всех 20 наборах",
+      "en": "TabPFN's second look: recall 56.7% → 66.5%, alerts 169 → 221. Over 20 fresh datasets on average: recall 59.9% → 67.3%, precision 74.4% → 67.6%, F1 66.0% → 67.1%; better than simply lowering the cut-off on all 20 datasets"
     },
     "quotes": [
       {
         "file": "ml/README.md",
-        "text": "**recall 56.7% -> 63.5% for alerts 169 -> 207**"
+        "text": "**recall 56.7% -> 66.5% for alerts 169 -> 221**"
       },
       {
         "file": "ml/README.md",
@@ -17,11 +17,11 @@
       },
       {
         "file": "ml/README.md",
-        "text": "| **the second look** | **66.8% ± 2.0** | 66.7% ± 4.0 | **66.3% ± 1.8** | 3,714 | **2,431** |"
+        "text": "| **the second look** | **67.3% ± 1.8** | 67.6% ± 3.6 | **67.1% ± 1.6** | 3,681 | **2,452** |"
       },
       {
         "file": "ml/README.md",
-        "text": "The second look beats a lowered cut-off on 14 of 20 datasets, ties on 2 and loses on"
+        "text": "The second look beats a lowered cut-off on all 20 datasets, F1 +2.0 [+1.4, +2.6]."
       }
     ]
   },

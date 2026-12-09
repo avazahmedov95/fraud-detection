@@ -55,22 +55,24 @@ the memory of confirmed fraud accounts, four look at the last day.
 ## The second look
 
 `second_look.py` takes the 100 highest risk scores just under the cut-off (0.0487 to
-0.2724) as the band, and chooses TabPFN's own cut-off inside it (0.9062). TabPFN
-learns from two parts of the training data. On the held-out days the band holds 138
-transfers and 37 of the frauds the model misses; the second look holds 38 of them,
-16 of them fraud. Lowering the cut-off to give the same 38 alerts would catch 17 -
-**recall 56.7% -> 63.5% for alerts 169 -> 207**.
+0.2724) as the band, and chooses TabPFN's own cut-off inside it (0.2627). TabPFN
+learns from two parts of the training data, each with every fraud and with honest
+transfers the model ranks just under its alert level (the next 3% of the rows, by
+out-of-fold scores): they look like the band, while random ones are nearly all
+plainly honest. On the held-out days the band holds 138 transfers and 37 of the
+frauds the model misses; the second look holds 52 of them, 23 of them fraud.
+Lowering the cut-off to give the same 52 alerts would catch 21 -
+**recall 56.7% -> 66.5% for alerts 169 -> 221**.
 
 On 20 fresh datasets (seeds 201-220, 3,642 test frauds), averages with 95% intervals:
 
 | system | recall | precision | F1 | alerts | caught |
 |---|---|---|---|---|---|
 | the model alone | 59.9% ± 2.3 | 74.4% ± 3.5 | 66.0% ± 1.4 | 2,963 | 2,179 |
-| a cut-off lowered to as many alerts | 65.7% ± 2.0 | 65.6% ± 3.8 | 65.2% ± 1.6 | 3,714 | 2,393 |
-| **the second look** | **66.8% ± 2.0** | 66.7% ± 4.0 | **66.3% ± 1.8** | 3,714 | **2,431** |
+| a cut-off lowered to as many alerts | 65.4% ± 2.1 | 65.5% ± 3.3 | 65.1% ± 1.5 | 3,681 | 2,381 |
+| **the second look** | **67.3% ± 1.8** | 67.6% ± 3.6 | **67.1% ± 1.6** | 3,681 | **2,452** |
 
-The second look beats a lowered cut-off on 14 of 20 datasets, ties on 2 and loses on
-4, F1 +1.1 [+0.5, +1.7].
+The second look beats a lowered cut-off on all 20 datasets, F1 +2.0 [+1.4, +2.6].
 
 ## Retraining on people's decisions
 

@@ -24,7 +24,8 @@
    - Every decision goes to the topic `transactions.scored`, with its 28 feature
      values and the time each step took.
 3. **The second look** (`second-look/`). Transfers just under the cut-off, about 1
-   in 1,000, go to a second model, TabPFN. It answers in about 0.3 seconds. If it
+   in 1,000, go to a second model, TabPFN. It learns from every known fraud and from
+   honest transfers that look like fraud. It answers in about 0.3 seconds. If it
    sees fraud, the transfer is held; otherwise it goes. If it does not answer within
    5 seconds, or is down, the transfer is held for the analyst.
 4. **The sink writer** (`sink-writer/`) writes every decision to ClickHouse and adds

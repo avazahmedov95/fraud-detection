@@ -1,5 +1,5 @@
 {
- "_about": "11 November 2026: the money of the frauds the system holds on the main dataset's last six days, the generator on real statistics (amounts, regions, households, trips; data-generator/config.py): the served model (ml/models/model.txt) at its cut-off, the second look's saved band, cut-off and context (second_look.json, second_look.npz), and the rules alone (fusion.decide with cep_only, the 11 rules). 169 alerts with 132 frauds; 207 with 148. Amounts in UZS. The victims' money is APP, ATO and MULE; structuring is the client's own money.",
+ "_about": "11 November 2026: the money of the frauds the system holds on the main dataset's last six days, the generator on real statistics (amounts, regions, households, trips; data-generator/config.py): the served model (ml/models/model.txt) at its cut-off, the second look's saved band, cut-off and context (second_look.json, second_look.npz), and the rules alone (fusion.decide with cep_only, the 11 rules). 169 alerts with 132 frauds; 221 with 155. The second look as rebuilt on 9 December 2026: TabPFN's honest examples are the training rows the model ranks just under its alert level (ml/second_look.py). Amounts in UZS. The victims' money is APP, ATO and MULE; structuring is the client's own money.",
  "transfers": 100000,
  "all_money_uzs": 2179201368870,
  "fraud_rows": 233,
@@ -12,32 +12,32 @@
   "honest_money_held_uzs": 137674226
  },
  "model_and_second_look": {
-  "alerts": 207,
-  "fraud_held": 148,
-  "fraud_money_held_uzs": 511758290,
-  "honest_held": 59,
-  "honest_money_held_uzs": 211864226
+  "alerts": 221,
+  "fraud_held": 155,
+  "fraud_money_held_uzs": 542387574,
+  "honest_held": 66,
+  "honest_money_held_uzs": 246994226
  },
  "by_type_with_second_look": {
   "APP": {
    "rows": 73,
    "money_uzs": 181649590,
-   "held_uzs": 43206095
+   "held_uzs": 67535379
   },
   "ATO": {
    "rows": 82,
    "money_uzs": 182515885,
-   "held_uzs": 149226749
+   "held_uzs": 149826749
   },
   "MULE": {
    "rows": 31,
    "money_uzs": 45927540,
-   "held_uzs": 25659942
+   "held_uzs": 28659942
   },
   "STRUCTURING": {
    "rows": 47,
    "money_uzs": 392128740,
-   "held_uzs": 293665504
+   "held_uzs": 296365504
   }
  },
  "by_type_model": {
@@ -85,7 +85,7 @@
  "victims_money_held_uzs": {
   "rules_alone": 97620304,
   "model": 193270809,
-  "model_and_second_look": 218092786
+  "model_and_second_look": 246022070
  },
  "analyst_wage": {
   "uzs_a_month": 16597867.4,

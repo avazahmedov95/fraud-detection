@@ -1,5 +1,5 @@
 {
- "_about": "11 November 2026: the twenty-dataset test on fresh seeds 201-220 (3,642 test frauds), the generator on real statistics (amounts, regions, households, trips; data-generator/config.py), the 28 features: five LightGBM models on the first 64%, the cut-off and the second look's band on the next 16%, the last 20% read once. Each system is [frauds caught, alerts].",
+ "_about": "11 November 2026: the twenty-dataset test on fresh seeds 201-220 (3,642 test frauds), the generator on real statistics (amounts, regions, households, trips; data-generator/config.py), the 28 features: five LightGBM models on the first 64%, the cut-off and the second look's band on the next 16%, the last 20% read once. Each system is [frauds caught, alerts]. The second look as rebuilt on 9 December 2026: TabPFN's honest examples are the training rows the model ranks just under its alert level (ml/second_look.py). 'lowered' and 'second' measured again that day.",
  "seeds": {
   "201": {
    "frauds": 216,
@@ -8,12 +8,12 @@
     194
    ],
    "lowered": [
-    151,
-    282
+    146,
+    246
    ],
    "second": [
-    153,
-    282
+    149,
+    246
    ]
   },
   "202": {
@@ -23,12 +23,12 @@
     133
    ],
    "lowered": [
-    113,
-    174
+    102,
+    144
    ],
    "second": [
-    114,
-    174
+    106,
+    144
    ]
   },
   "203": {
@@ -38,12 +38,12 @@
     165
    ],
    "lowered": [
-    135,
-    216
+    137,
+    219
    ],
    "second": [
-    139,
-    216
+    140,
+    219
    ]
   },
   "204": {
@@ -57,7 +57,7 @@
     179
    ],
    "second": [
-    119,
+    122,
     179
    ]
   },
@@ -68,12 +68,12 @@
     209
    ],
    "lowered": [
-    134,
-    252
+    129,
+    225
    ],
    "second": [
-    134,
-    252
+    130,
+    225
    ]
   },
   "206": {
@@ -83,12 +83,12 @@
     121
    ],
    "lowered": [
-    122,
-    165
+    135,
+    225
    ],
    "second": [
-    126,
-    165
+    136,
+    225
    ]
   },
   "207": {
@@ -98,12 +98,12 @@
     168
    ],
    "lowered": [
-    118,
-    195
+    119,
+    213
    ],
    "second": [
-    121,
-    195
+    124,
+    213
    ]
   },
   "208": {
@@ -113,12 +113,12 @@
     135
    ],
    "lowered": [
-    124,
-    166
+    128,
+    200
    ],
    "second": [
-    122,
-    166
+    130,
+    200
    ]
   },
   "209": {
@@ -128,12 +128,12 @@
     142
    ],
    "lowered": [
-    108,
-    187
+    103,
+    162
    ],
    "second": [
-    110,
-    187
+    105,
+    162
    ]
   },
   "210": {
@@ -143,12 +143,12 @@
     160
    ],
    "lowered": [
-    112,
-    210
+    110,
+    203
    ],
    "second": [
     111,
-    210
+    203
    ]
   },
   "211": {
@@ -159,11 +159,11 @@
    ],
    "lowered": [
     112,
-    167
+    175
    ],
    "second": [
-    114,
-    167
+    121,
+    175
    ]
   },
   "212": {
@@ -173,12 +173,12 @@
     111
    ],
    "lowered": [
-    96,
-    148
+    95,
+    127
    ],
    "second": [
-    101,
-    148
+    97,
+    127
    ]
   },
   "213": {
@@ -192,7 +192,7 @@
     183
    ],
    "second": [
-    122,
+    121,
     183
    ]
   },
@@ -203,12 +203,12 @@
     165
    ],
    "lowered": [
-    146,
-    221
+    147,
+    223
    ],
    "second": [
-    146,
-    221
+    149,
+    223
    ]
   },
   "215": {
@@ -218,12 +218,12 @@
     128
    ],
    "lowered": [
-    107,
-    150
+    105,
+    145
    ],
    "second": [
-    112,
-    150
+    113,
+    145
    ]
   },
   "216": {
@@ -233,12 +233,12 @@
     153
    ],
    "lowered": [
-    131,
-    174
+    126,
+    165
    ],
    "second": [
-    134,
-    174
+    131,
+    165
    ]
   },
   "217": {
@@ -248,12 +248,12 @@
     121
    ],
    "lowered": [
-    95,
-    144
+    97,
+    164
    ],
    "second": [
-    98,
-    144
+    103,
+    164
    ]
   },
   "218": {
@@ -263,12 +263,12 @@
     149
    ],
    "lowered": [
-    127,
-    176
+    124,
+    161
    ],
    "second": [
-    132,
-    176
+    129,
+    161
    ]
   },
   "219": {
@@ -278,12 +278,12 @@
     103
    ],
    "lowered": [
-    110,
-    132
+    120,
+    159
    ],
    "second": [
-    111,
-    132
+    125,
+    159
    ]
   },
   "220": {
@@ -293,12 +293,12 @@
     145
    ],
    "lowered": [
-    113,
-    193
+    107,
+    163
    ],
    "second": [
-    112,
-    193
+    110,
+    163
    ]
   }
  }
