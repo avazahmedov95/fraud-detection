@@ -111,6 +111,8 @@ it is the second look and not the main model.
 
 Five fresh datasets (seeds 301-305), 11 November. The system's recipe each time, with
 one data source's features left out, or with a signal the model does not use added.
+The payee's row was measured again on 12 December on the payee's 8 features alone:
+the three groups also hold 6 features of the sender.
 Averages:
 
 | | PR-AUC | F1 | PR-AUC against all 28 |
@@ -119,14 +121,17 @@ Averages:
 | without the payee's fan-in over the hour | 0.655 | 63.1% | -0.010 |
 | without counterparties over a day and a week | 0.590 | 58.2% | -0.075 |
 | without the memory of confirmed accounts | 0.615 | 60.3% | -0.050 |
-| without all three: the payee's side | 0.483 | 49.0% | -0.182 |
+| without the payee's 8 features | 0.502 | 50.1% | -0.163 |
 | without the app's session signals | 0.649 | 64.4% | -0.016 |
 | without the region | 0.663 | 64.2% | -0.002 |
 | with a family link added | 0.671 | 64.5% | +0.006 |
 | with a device new to the sender added | 0.666 | 63.9% | +0.001 |
 
 The payee's fan-in lowered PR-AUC on four of the five datasets, each of the next
-four on all five. The region and a new device change nothing. A family link changes
+four on all five. The payee's 8 features are its fan-in over the hour (2), its payers
+over a day and a week and its money and new payers over a day (4), and whether it or
+its contacts are confirmed fraud accounts (2). Without the sender's 6 features of the
+same groups, F1 is 63.0%: -1.7 [-6.1, +2.8], lower on three of the five datasets. The region and a new device change nothing. A family link changes
 nothing either (F1 -0.1 [-3.8, +3.6]), and a sending bank rarely knows who is
 family. The region still serves one rule: IMPOSSIBLE_TRAVEL held 13 of 47,804
 legitimate moves between regions, and 8 of the 13 came beside a takeover the label
@@ -153,7 +158,7 @@ Central Bank's (about 1.6 million), with the same people, transfers and fraud:
 F1 fell on all five datasets, by 4.3 points on average [-8.8, +0.1]; PR-AUC fell by
 0.061 [-0.092, -0.030]. Structuring suffered most (84.3% caught, then 64.5%), because
 many honest transfers now also sit just under 10 million. So our old amounts made the
-figures a few points better than real-sized ones; the payee's side (16 points, above)
+figures a few points better than real-sized ones; the payee's information (about 15 points, above)
 matters far more.
 
 The fraud amounts and the mix of schemes stay our own. The police's figures for 2024

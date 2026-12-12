@@ -1,5 +1,5 @@
 {
- "_about": "11 November 2026, on fresh seeds 301-305, the generator on real statistics (amounts, regions, households, trips; data-generator/config.py). 'sources': the system's recipe (five LightGBM fits on the first 64%, the F1-peak cut-off on the next 16%, the last 20% read once) with each capability's features left out (stream-processor/capabilities.py), or with a family link or a device new to the sender added; 'travel': IMPOSSIBLE_TRAVEL's holds on transfers labelled legitimate, against the legitimate moves between regions, and how many of those holds are a takeover the label calls normal; 'test_transfer': APP frauds of the test part held [held, of], without and with a 10,000 UZS transfer from the victim to the same payee 10 minutes or a day before; 'main' is the main dataset with the served model, 'fresh' each seed with its own all-features model.",
+ "_about": "11 November 2026, on fresh seeds 301-305, the generator on real statistics (amounts, regions, households, trips; data-generator/config.py). 'sources': the system's recipe (five LightGBM fits on the first 64%, the F1-peak cut-off on the next 16%, the last 20% read once) with each capability's features left out (stream-processor/capabilities.py), or with a family link or a device new to the sender added; 'travel': IMPOSSIBLE_TRAVEL's holds on transfers labelled legitimate, against the legitimate moves between regions, and how many of those holds are a takeover the label calls normal; 'test_transfer': APP frauds of the test part held [held, of], without and with a 10,000 UZS transfer from the victim to the same payee 10 minutes or a day before; 'main' is the main dataset with the served model, 'fresh' each seed with its own all-features model. On 12 December 2026 the payee's side was split by whose account a feature describes: 'without the payee's 8 features' (rcv_distinct_senders_1h, rcv_inflow_1h, payee_payers_24h, payee_payers_7d, payee_inflow_24h, payee_new_payers_24h, payee_flagged, payee_flagged_contacts) and 'without the sender's 6 features' (sender_payees_24h, sender_payees_7d, sender_new_payees_24h, sender_new_payee_sum_24h, secs_since_sender_inbound, sender_flagged); 'all 28 features' and 'without all three' came out as saved.",
  "sources": {
   "301": {
    "all 28 features": {
@@ -73,6 +73,22 @@
     "f1": 0.6017191977077365,
     "alerts": 178,
     "caught": 105
+   },
+   "without the payee's 8 features": {
+    "pr_auc": 0.4501604128970839,
+    "recall": 0.2982456140350877,
+    "precision": 0.7285714285714285,
+    "f1": 0.42323651452282157,
+    "alerts": 70,
+    "caught": 51
+   },
+   "without the sender's 6 features": {
+    "pr_auc": 0.545738512429255,
+    "recall": 0.4152046783625731,
+    "precision": 0.7634408602150538,
+    "f1": 0.5378787878787878,
+    "alerts": 93,
+    "caught": 71
    }
   },
   "302": {
@@ -147,6 +163,22 @@
     "f1": 0.6516853932584269,
     "alerts": 160,
     "caught": 116
+   },
+   "without the payee's 8 features": {
+    "pr_auc": 0.4879094317588291,
+    "recall": 0.37244897959183676,
+    "precision": 0.6952380952380952,
+    "f1": 0.4850498338870432,
+    "alerts": 105,
+    "caught": 73
+   },
+   "without the sender's 6 features": {
+    "pr_auc": 0.6436386491975373,
+    "recall": 0.6122448979591837,
+    "precision": 0.7100591715976331,
+    "f1": 0.6575342465753424,
+    "alerts": 169,
+    "caught": 120
    }
   },
   "303": {
@@ -221,6 +253,22 @@
     "f1": 0.6436170212765958,
     "alerts": 168,
     "caught": 121
+   },
+   "without the payee's 8 features": {
+    "pr_auc": 0.4321953126021824,
+    "recall": 0.3557692307692308,
+    "precision": 0.592,
+    "f1": 0.4444444444444444,
+    "alerts": 125,
+    "caught": 74
+   },
+   "without the sender's 6 features": {
+    "pr_auc": 0.654216158706597,
+    "recall": 0.5240384615384616,
+    "precision": 0.7465753424657534,
+    "f1": 0.615819209039548,
+    "alerts": 146,
+    "caught": 109
    }
   },
   "304": {
@@ -295,6 +343,22 @@
     "f1": 0.7104072398190044,
     "alerts": 224,
     "caught": 157
+   },
+   "without the payee's 8 features": {
+    "pr_auc": 0.597893349390049,
+    "recall": 0.5642201834862385,
+    "precision": 0.6275510204081632,
+    "f1": 0.5942028985507246,
+    "alerts": 196,
+    "caught": 123
+   },
+   "without the sender's 6 features": {
+    "pr_auc": 0.7697897406831521,
+    "recall": 0.7018348623853211,
+    "precision": 0.7806122448979592,
+    "f1": 0.7391304347826086,
+    "alerts": 196,
+    "caught": 153
    }
   },
   "305": {
@@ -369,6 +433,22 @@
     "f1": 0.5892351274787536,
     "alerts": 198,
     "caught": 104
+   },
+   "without the payee's 8 features": {
+    "pr_auc": 0.5435353826153598,
+    "recall": 0.4967741935483871,
+    "precision": 0.6311475409836066,
+    "f1": 0.555956678700361,
+    "alerts": 122,
+    "caught": 77
+   },
+   "without the sender's 6 features": {
+    "pr_auc": 0.656223331750919,
+    "recall": 0.6387096774193548,
+    "precision": 0.5625,
+    "f1": 0.5981873111782477,
+    "alerts": 176,
+    "caught": 99
    }
   }
  },

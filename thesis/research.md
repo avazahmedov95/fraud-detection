@@ -49,9 +49,9 @@ neutral. The whole system runs on Apache Flink.
 ## What we found
 
 1. **What the bank can see matters more than the method.** On five fresh datasets,
-   without the payee's side (who pays this card, the counterparties over a day and
-   a week, the memory of confirmed accounts) PR-AUC fell from 0.665 to 0.483 and F1
-   from 64.6% to 49.0%. The app's session signals add less (PR-AUC 0.016); the
+   without the payee's 8 features (who pays this card over an hour, a day and a week,
+   and whether it or its contacts are confirmed fraud accounts) PR-AUC fell from 0.665
+   to 0.502 and F1 from 64.6% to 50.1%. The app's session signals add less (PR-AUC 0.016); the
    region, a new device and a family link add nothing to the model. The region still serves one rule: it catches a session from a place the
    person could not have reached in time, and held 13 of 47,804 legitimate moves
    between regions (`results.md`).
